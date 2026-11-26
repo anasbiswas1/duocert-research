@@ -1,0 +1,34 @@
+{
+  "python": "3.13.16",
+  "ultralytics": "8.4.213",
+  "torch": "2.14.1+cu130",
+  "numpy": "2.4.6",
+  "pandas": "2.2.3",
+  "imagehash": "4.3.2",
+  "mcos-decoder": "0.1.0",
+  "gdown": "6.5.1",
+  "opencv": "4.14.0",
+  "gpu": "Tesla T4",
+  "store_version": "1",
+  "sites_built": [
+    "S1",
+    "S4",
+    "S5",
+    "X"
+  ],
+  "sites_split": [
+    "S4",
+    "S5",
+    "S1",
+    "X"
+  ],
+  "site_sources": {
+    "S1": "train: downloaded train.zip; val: downloaded val.zip; test: downloaded test.zip",
+    "S2": "not yet placed in /content/drive/MyDrive/DUOCERT_Research/raw/S2",
+    "S3": "not yet placed in /content/drive/MyDrive/DUOCERT_Research/raw/S3",
+    "S4": "all: downloaded Anti-UAV-RGBT.zip",
+    "S5": "all: downloaded Anti-UAV410.zip",
+    "X": "git commit 442d0c6750708cc221636f7a1fd31cbd8cb0aeb8"
+  },
+  "git_head_before_commit": "66cb3feef6ae4e349c647ece916162ba13e99c0b"
+}

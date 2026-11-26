@@ -1,0 +1,149 @@
+{
+  "plan": "DuoCert: Certified Positive Labels and Certified Background for Federated Counter-UAV Detection, research and implementation plan v2 (15 Nov 2026)",
+  "seed": 20261115,
+  "fps_target": 5,
+  "sequence_fps": 25,
+  "jpeg_quality": 95,
+  "min_box_side": 1.0,
+  "store_version": "1",
+  "sites": {
+    "S1": {
+      "name": "DUT Anti-UAV",
+      "imagery": "RGB images",
+      "view": "ground to air",
+      "official_test": true,
+      "multi_box": true,
+      "grouping": "near_duplicate",
+      "joint": null,
+      "role": "federated",
+      "birds": "not labelled"
+    },
+    "S2": {
+      "name": "Drone-vs-Bird",
+      "imagery": "RGB video",
+      "view": "ground to air",
+      "official_test": false,
+      "multi_box": true,
+      "grouping": "recording",
+      "joint": null,
+      "role": "federated",
+      "birds": "present, not labelled"
+    },
+    "S3": {
+      "name": "Det-Fly",
+      "imagery": "RGB images",
+      "view": "air to air",
+      "official_test": false,
+      "multi_box": true,
+      "grouping": "near_duplicate",
+      "joint": null,
+      "role": "federated",
+      "birds": "not labelled"
+    },
+    "S4": {
+      "name": "Anti-UAV (RGB)",
+      "imagery": "RGB video",
+      "view": "ground to air",
+      "official_test": true,
+      "multi_box": false,
+      "grouping": "recording",
+      "joint": "antiuav",
+      "role": "federated",
+      "birds": "not labelled"
+    },
+    "S5": {
+      "name": "Anti-UAV410",
+      "imagery": "thermal video",
+      "view": "ground to air",
+      "official_test": true,
+      "multi_box": false,
+      "grouping": "recording",
+      "joint": "antiuav",
+      "role": "federated",
+      "birds": "not labelled"
+    },
+    "X": {
+      "name": "Halmstad drone dataset",
+      "imagery": "visible and thermal video",
+      "view": "ground to air",
+      "official_test": false,
+      "multi_box": false,
+      "grouping": "recording",
+      "joint": null,
+      "role": "unseen",
+      "birds": "labelled (bird videos)"
+    }
+  },
+  "split_fractions": {
+    "seed": 0.1,
+    "stream": 0.6,
+    "dev": 0.1,
+    "test": 0.2
+  },
+  "stream_rounds": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "phash": {
+    "bits": 64,
+    "dup": 8,
+    "chain": 12
+  },
+  "completeness": {
+    "frames": 200,
+    "screen": {
+      "model": "yoloe-11l-seg.pt",
+      "prompts": [
+        "drone",
+        "quadcopter",
+        "unmanned aerial vehicle"
+      ],
+      "conf": 0.1,
+      "imgsz": 1280,
+      "iou_labelled": 0.1,
+      "ioa_labelled": 0.5,
+      "min_side": 8,
+      "min_recall": 0.5,
+      "max_sheet": 48
+    }
+  },
+  "protocol": {
+    "rounds": 5,
+    "imgsz": 1280,
+    "detector": "yolo11n.pt",
+    "ultralytics": "8.4.213",
+    "tau_p": 0.3,
+    "tau_c": 0.3,
+    "tau_n": 0.1,
+    "Q": 3,
+    "c_min": 0.05,
+    "c_low": 0.001,
+    "G_max": 5,
+    "alpha": 0.1,
+    "beta": 0.1,
+    "gamma": 0.1,
+    "levels_swept": [
+      0.05,
+      0.1,
+      0.2
+    ],
+    "n_audit": 100,
+    "triage_share": 0.1,
+    "n_check": 200,
+    "costs": {
+      "c_f": 1.0,
+      "c_v": 0.15,
+      "c_d": 0.5
+    },
+    "fedavg": {
+      "K": 5,
+      "E": 2
+    },
+    "seeds": {
+      "headline": 10,
+      "other": 5
+    }
+  }
+}

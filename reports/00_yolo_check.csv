@@ -1,0 +1,5 @@
+site,label_files,label_lines,bad_lines,ultralytics_images,ultralytics_boxes,sample_tensor
+S4,40,38,0,40,38,"[3, 640, 640]"
+S5,40,39,0,40,39,"[3, 640, 640]"
+S1,40,40,0,40,40,"[3, 640, 640]"
+X,40,15,0,40,15,"[3, 640, 640]"

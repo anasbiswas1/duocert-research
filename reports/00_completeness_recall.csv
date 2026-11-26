@@ -1,0 +1,12 @@
+site,size,screen_recall,labelled_drones
+S4,medium and large (>= 32 px),0.3333333333333333,186
+S4,small (16 to 32 px),0.0,2
+S5,medium and large (>= 32 px),0.06521739130434782,92
+S5,small (16 to 32 px),0.02,50
+S5,tiny (< 16 px),0.02,50
+S1,medium and large (>= 32 px),0.5855855855855856,111
+S1,small (16 to 32 px),0.2692307692307692,78
+S1,tiny (< 16 px),0.06666666666666667,15
+X,medium and large (>= 32 px),0.7692307692307693,13
+X,small (16 to 32 px),0.1794871794871795,39
+X,tiny (< 16 px),0.0,27

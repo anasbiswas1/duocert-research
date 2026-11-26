@@ -1,0 +1,5 @@
+site,name,frames_checked,labelled_drones,screen_recall,screen_recall_tiny,screen_recall_small,screen_recall_medium,detections_flagged,frames_flagged,multi_box_format,verdict,certificates,review_tiles,minutes
+S4,Anti-UAV (RGB),200,188,0.32978723404255317,,0.0,0.3333333333333333,2,2,False,single-target annotation format,C1,2,0.4
+S5,Anti-UAV410,200,192,0.041666666666666664,0.02,0.02,0.06521739130434782,3,2,False,single-target annotation format,C1,3,0.5
+S1,DUT Anti-UAV,200,204,0.4264705882352941,0.06666666666666667,0.2692307692307692,0.5855855855855856,0,0,True,"no flag, but the screen finds too few labelled drones to judge",C1 (C2 and C3 after review),0,0.5
+X,Halmstad drone dataset,200,79,0.21518987341772153,0.0,0.1794871794871795,0.7692307692307693,3,2,False,single-target annotation format,C1,3,0.6

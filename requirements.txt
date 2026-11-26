@@ -1,0 +1,15 @@
+ultralytics==8.4.213
+torch
+torchvision
+opencv-python
+numpy
+pandas
+pyarrow
+scipy
+matplotlib
+pillow
+imagehash
+mcos-decoder
+gdown==6.5.1
+pytest
+nbformat

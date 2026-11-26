@@ -1,0 +1,7 @@
+site,built,frames,boxes,recordings,shards,GB,boxes_outside_frame,boxes_dropped_thin,minutes,detail
+S1,True,10000.0,10108.0,10000.0,2.0,1.42,0.0,1.0,0.8,
+S2,False,,,,,,,,,not available
+S3,False,,,,,,,,,not available
+S4,True,74226.0,70062.0,318.0,9.0,8.23,0.0,0.0,8.5,
+S5,True,87664.0,85728.0,410.0,2.0,1.96,0.0,0.0,3.6,
+X,True,33879.0,32435.0,650.0,1.0,0.87,0.0,0.0,0.9,

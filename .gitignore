@@ -1,0 +1,21 @@
+# frame shards, manifests, model weights, third-party repos
+data/
+external/
+runs/
+*.pt
+*.ts
+*.onnx
+
+# secrets, never commit
+.secrets/
+*.env
+.git-credentials
+
+# python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+
+# os
+.DS_Store
