@@ -267,7 +267,12 @@ def test_screen_flags_with_fake_detector(tmp_path):
     def fake(images):
         return [np.array([[10, 10, 40, 30, 0.9], [100, 100, 140, 130, 0.8], [101, 101, 141, 131, 0.7]])
                 for _ in images]
-    flags, rec, summary = completeness.screen("S1", smp, bx, fake, store.read_image)
+    review = config.COMPLETENESS_REVIEW.pop("S1", None)       # the flag path, as for a site not yet reviewed
+    try:
+        flags, rec, summary = completeness.screen("S1", smp, bx, fake, store.read_image)
+    finally:
+        if review is not None:
+            config.COMPLETENESS_REVIEW["S1"] = review
     assert summary["frames_flagged"] == len(smp)
     # one flag per frame at (100, 100) after merging the duplicate prompt detection, plus (10, 10) on empty frames
     assert len(flags) == len(smp) + int((smp.n_drone == 0).sum())
@@ -296,7 +301,33 @@ def test_screen_weak_detector_does_not_certify():
     smp = completeness.sample(fr, "S1", n=5)
     flags, rec, summary = completeness.screen("S1", smp, bx, lambda ims: [np.zeros((0, 5)) for _ in ims], store.read_image)
     assert summary["frames_flagged"] == 0 and summary["screen_recall"] == 0.0
-    assert summary["certificates"] == "C1 (C2 and C3 after review)"
+    assert summary["certificates"] == "C1, C2, C3" and summary["verdict"].startswith("reviewed by eye")   # S1 reviewed
+    config.COMPLETENESS_REVIEW.pop("S1")
+    try:
+        flags, rec, summary = completeness.screen("S1", smp, bx, lambda ims: [np.zeros((0, 5)) for _ in ims],
+                                                  store.read_image)
+        assert summary["certificates"] == "C1 (C2 and C3 after review)"
+    finally:
+        importlib.reload(config)
+
+
+def test_extract_falls_back_to_7z(tmp_path, monkeypatch):
+    import shutil as _sh
+    if _sh.which("7z") is None:
+        pytest.skip("7z not installed")
+    src = tmp_path / "a"; (src / "d").mkdir(parents=True); (src / "d" / "f.txt").write_text("x")
+    archive = tmp_path / "x.zip"
+    import zipfile
+    with zipfile.ZipFile(archive, "w") as z:
+        z.write(src / "d" / "f.txt", "d/f.txt")
+    real = sites.subprocess.run
+    def fake(cmd, *a, **k):                      # unzip fails as it does on some cloud-written zips
+        if cmd[0] == "unzip":
+            return real(["sh", "-c", "exit 9"], *a, **k)
+        return real(cmd, *a, **k)
+    monkeypatch.setattr(sites.subprocess, "run", fake)
+    sites._extract_one(archive, tmp_path / "out")
+    assert (tmp_path / "out" / "d" / "f.txt").read_text() == "x"
 
 
 def test_review_grids(tmp_path):

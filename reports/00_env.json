@@ -8,7 +8,7 @@
   "mcos-decoder": "0.1.0",
   "gdown": "6.5.1",
   "opencv": "4.14.0",
-  "gpu": "Tesla T4",
+  "gpu": "NVIDIA L4",
   "store_version": "1",
   "sites_built": [
     "S1",
@@ -25,10 +25,10 @@
   "site_sources": {
     "S1": "frame store built earlier",
     "S2": "not yet placed in /content/drive/MyDrive/DUOCERT_Research/raw/S2",
-    "S3": "not yet placed in /content/drive/MyDrive/DUOCERT_Research/raw/S3",
+    "S3": "files found in /content/drive/MyDrive/DUOCERT_Research/raw/S3",
     "S4": "frame store built earlier",
     "S5": "frame store built earlier",
     "X": "frame store built earlier"
   },
-  "git_head_before_commit": "54e54b0b15d4379ede14e3aba71605ebdfb77156"
+  "git_head_before_commit": "51c820ee7943888d3ac8bd6d02215577d8f07124"
 }

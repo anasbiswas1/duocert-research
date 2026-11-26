@@ -97,6 +97,14 @@ SCREEN = {
     "review_width": 1024,                              # pixels per frame on a review sheet
 }
 
+# Results of the review by eye of the 00_review_<site>_<k>.jpg sheets; a reviewed site keeps its committed sheets and its
+# certificates are set here instead of by the screen.
+COMPLETENESS_REVIEW = {
+    "S1": {"certificates": "C1, C2, C3",
+           "note": "48 frames reviewed by eye (26 Nov 2026): every visible drone has a box, including frames with two "
+                   "and three drones; the smallest drones cannot be judged at the review scale"},
+}
+
 # ----------------------------------------------------------------------------- protocol defaults carried from plan v2
 PROTOCOL = {
     "rounds": 5, "imgsz": 1280, "detector": "yolo11n.pt", "ultralytics": "8.4.213",
@@ -122,6 +130,6 @@ def preregistration() -> dict:
                                         "role", "birds")} for s, c in SITES.items()},
         "split_fractions": SPLIT_FRACTIONS, "stream_rounds": list(STREAM_ROUNDS), "split_version": SPLIT_VERSION,
         "phash": {"bits": PHASH_BITS, "dup": PHASH_DUP, "chain": PHASH_CHAIN},
-        "completeness": {"frames": COMPLETENESS_FRAMES, "screen": SCREEN},
+        "completeness": {"frames": COMPLETENESS_FRAMES, "screen": SCREEN, "review": COMPLETENESS_REVIEW},
         "protocol": PROTOCOL,
     }

@@ -138,6 +138,10 @@ def _extract_one(archive: Path, dest: Path) -> None:
             subprocess.run(["apt-get", "-qq", "install", "-y", "p7zip-full"], capture_output=True)
         cmd = ["7z", "x", "-y", f"-o{dest}", str(archive)]
     r = subprocess.run(cmd, capture_output=True, text=True)
+    if r.returncode not in (0, 1) and cmd[0] == "unzip":   # large zips written by some cloud services need 7-Zip
+        if shutil.which("7z") is None:
+            subprocess.run(["apt-get", "-qq", "install", "-y", "p7zip-full"], capture_output=True)
+        r = subprocess.run(["7z", "x", "-y", f"-o{dest}", str(archive)], capture_output=True, text=True)
     if r.returncode not in (0, 1):               # unzip returns 1 for warnings only
         raise RuntimeError(f"extraction failed for {archive.name}: {(r.stderr or r.stdout)[-400:]}")
 

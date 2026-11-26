@@ -134,7 +134,9 @@ def screen(site: str, frames: pd.DataFrame, boxes: pd.DataFrame, detector, read_
     multi = config.SITES[site]["multi_box"]
     n_flag_frames = int(flags.frame_id.nunique())
     recall = float(rec.found.mean()) if len(rec) else 0.0
-    if not multi:
+    if site in config.COMPLETENESS_REVIEW:
+        verdict, certs = "reviewed by eye", config.COMPLETENESS_REVIEW[site]["certificates"]
+    elif not multi:
         verdict, certs = "single-target annotation format", "C1"
     elif n_flag_frames:
         verdict, certs = "flagged frames await visual review", "C1 (C2 and C3 after review)"
@@ -148,7 +150,8 @@ def screen(site: str, frames: pd.DataFrame, boxes: pd.DataFrame, detector, read_
                                                         if (rec["size"] == b).any() else float("nan"))
                   for b in ("tiny (< 16 px)", "small (16 to 32 px)", "medium and large (>= 32 px)")},
                "detections_flagged": int(len(flags)), "frames_flagged": n_flag_frames,
-               "multi_box_format": bool(multi), "verdict": verdict, "certificates": certs}
+               "multi_box_format": bool(multi), "verdict": verdict, "certificates": certs,
+               "review_note": config.COMPLETENESS_REVIEW.get(site, {}).get("note", "")}
     return flags, rec, summary
 
 
@@ -197,7 +200,8 @@ def review_grids(site: str, frames: pd.DataFrame, boxes: pd.DataFrame, read_imag
     from PIL import Image, ImageDraw
     import cv2
     cfg = config.SCREEN
-    f = frames.head(cfg["review_frames"])
+    rng = np.random.default_rng(config.SEED + 7 + sum(map(ord, site)))     # a random subset of the screened sample
+    f = frames.iloc[np.sort(rng.choice(len(frames), size=min(cfg["review_frames"], len(frames)), replace=False))]
     per, width, paths = cfg["review_per_sheet"], cfg["review_width"], []
     cols = 2
     for k in range(0, len(f), per):

@@ -1,7 +1,7 @@
 site,name,available,detail,minutes
 S1,DUT Anti-UAV,True,frame store built earlier,0.0
 S2,Drone-vs-Bird,False,not yet placed in /content/drive/MyDrive/DUOCERT_Research/raw/S2,0.0
-S3,Det-Fly,False,not yet placed in /content/drive/MyDrive/DUOCERT_Research/raw/S3,0.0
+S3,Det-Fly,True,files found in /content/drive/MyDrive/DUOCERT_Research/raw/S3,0.0
 S4,Anti-UAV (RGB),True,frame store built earlier,0.0
 S5,Anti-UAV410,True,frame store built earlier,0.0
 X,Halmstad drone dataset,True,frame store built earlier,0.0

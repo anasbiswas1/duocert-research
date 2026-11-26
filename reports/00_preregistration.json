@@ -113,6 +113,12 @@
       "review_frames": 48,
       "review_per_sheet": 4,
       "review_width": 1024
+    },
+    "review": {
+      "S1": {
+        "certificates": "C1, C2, C3",
+        "note": "48 frames reviewed by eye (26 Nov 2026): every visible drone has a box, including frames with two and three drones; the smallest drones cannot be judged at the review scale"
+      }
     }
   },
   "protocol": {
