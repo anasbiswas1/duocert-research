@@ -1,7 +1,7 @@
 site,name,available,detail,minutes
-S1,DUT Anti-UAV,True,train: downloaded train.zip; val: downloaded val.zip; test: downloaded test.zip,0.6
+S1,DUT Anti-UAV,True,frame store built earlier,0.0
 S2,Drone-vs-Bird,False,not yet placed in /content/drive/MyDrive/DUOCERT_Research/raw/S2,0.0
 S3,Det-Fly,False,not yet placed in /content/drive/MyDrive/DUOCERT_Research/raw/S3,0.0
-S4,Anti-UAV (RGB),True,all: downloaded Anti-UAV-RGBT.zip,1.6
-S5,Anti-UAV410,True,all: downloaded Anti-UAV410.zip,4.2
-X,Halmstad drone dataset,True,git commit 442d0c6750708cc221636f7a1fd31cbd8cb0aeb8,0.4
+S4,Anti-UAV (RGB),True,frame store built earlier,0.0
+S5,Anti-UAV410,True,frame store built earlier,0.0
+X,Halmstad drone dataset,True,frame store built earlier,0.0

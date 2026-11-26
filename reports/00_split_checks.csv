@@ -1,6 +1,6 @@
 site,groups,groups_crossing_partitions,official_test_kept,official_test_intact,near_duplicates_across_partitions,excluded_frames
 S4,37,0,True,True,,1974
 S5,122,0,True,True,,2477
-S1,2013,0,True,True,0.0,6596
+S1,2013,0,False,True,0.0,0
 X,650,0,False,True,,0
 S4+S5,122,0,True,True,,4451

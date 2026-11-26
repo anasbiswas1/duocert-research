@@ -99,9 +99,13 @@ def size_figure(boxes_by_site: dict, path: Path) -> None:
             ax.spines[sp].set_color(GRID)
     for ax in axes[:, 0]:
         ax.set_ylabel("Share of drone boxes", fontsize=7.5, color=INK)
-    for ax in axes[-1, :]:
-        if ax.get_visible():
-            ax.set_xlabel("Drone size, square root of box area (pixels)", fontsize=7.5, color=INK)
+    for r in range(rows):
+        for c in range(cols):
+            ax = axes[r, c]
+            below_hidden = r == rows - 1 or not axes[r + 1, c].get_visible()
+            if ax.get_visible() and below_hidden:            # the lowest visible panel of each column carries the x axis
+                ax.xaxis.set_tick_params(labelbottom=True)
+                ax.set_xlabel("Drone size, square root of box area (pixels)", fontsize=7.5, color=INK)
     fig.tight_layout()
     path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(path, dpi=600)

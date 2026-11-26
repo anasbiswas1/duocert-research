@@ -189,3 +189,38 @@ def review_sheet(site: str, flags: pd.DataFrame, boxes: pd.DataFrame, frames: pd
     path.parent.mkdir(parents=True, exist_ok=True)
     sheet.save(path, quality=88)
     return len(f)
+
+
+def review_grids(site: str, frames: pd.DataFrame, boxes: pd.DataFrame, read_image, out_dir: Path) -> list[Path]:
+    """Frames for review by eye, with labelled boxes drawn in green: config.SCREEN["review_frames"] frames of the
+    screened sample, config.SCREEN["review_per_sheet"] per sheet, each config.SCREEN["review_width"] pixels wide."""
+    from PIL import Image, ImageDraw
+    import cv2
+    cfg = config.SCREEN
+    f = frames.head(cfg["review_frames"])
+    per, width, paths = cfg["review_per_sheet"], cfg["review_width"], []
+    cols = 2
+    for k in range(0, len(f), per):
+        chunk = f.iloc[k:k + per]
+        tiles = []
+        for _, row in chunk.iterrows():
+            im = read_image(row)
+            h, w = im.shape[:2]
+            sc = width / w
+            tile = Image.fromarray(cv2.cvtColor(cv2.resize(im, (width, int(round(h * sc)))), cv2.COLOR_BGR2RGB))
+            d = ImageDraw.Draw(tile)
+            for _, b in boxes[boxes.frame_id == row.frame_id].iterrows():
+                d.rectangle([b.x1 * sc - 3, b.y1 * sc - 3, b.x2 * sc + 3, b.y2 * sc + 3], outline=(0, 220, 0), width=2)
+            d.text((4, 4), row.frame_id.split("/", 1)[1][-40:], fill=(255, 255, 0))
+            tiles.append(tile)
+        th = max(t.size[1] for t in tiles)
+        rows = (len(tiles) + cols - 1) // cols
+        sheet = Image.new("RGB", (cols * width, rows * th), "black")
+        for n, t in enumerate(tiles):
+            r, c = divmod(n, cols)
+            sheet.paste(t, (c * width, r * th))
+        p = out_dir / f"00_review_{site}_{k // per + 1:02d}.jpg"
+        p.parent.mkdir(parents=True, exist_ok=True)
+        sheet.save(p, quality=90)
+        paths.append(p)
+    return paths

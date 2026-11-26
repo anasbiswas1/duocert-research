@@ -219,24 +219,32 @@ def official_test_intact(frames: pd.DataFrame) -> bool:
     return bool((frames.loc[frames.official_split == "test", "partition"] == "test").all())
 
 
-SPLIT_COLS = ["frame_id", "site", "recording", "group", "official_split", "partition", "round"]
+SPLIT_COLS = ["frame_id", "site", "recording", "group", "official_split", "partition", "round", "split_version"]
 
 
 def frozen_path(site: str):
     return config.REPORTS / f"00_splits_{site}.csv.gz"
 
 
-def apply_frozen(site: str, frames: pd.DataFrame, computed: pd.DataFrame) -> pd.DataFrame:
-    """Splits are written once. A committed split file is reused when it covers exactly the same frames; a mismatch
-    stops the run instead of silently re-splitting."""
+def apply_frozen(site: str, frames: pd.DataFrame, computed: pd.DataFrame, log=print) -> pd.DataFrame:
+    """Splits are written once. A committed split file is reused when it covers exactly the same frames and carries
+    the site's current config.SPLIT_VERSION; a raised version rewrites it once (a deliberate change of split rule);
+    a frame mismatch stops the run instead of silently re-splitting."""
     p = frozen_path(site)
-    if not p.exists():
+    version = config.SPLIT_VERSION.get(site, 1)
+    computed = computed.assign(split_version=version)
+    old = pd.read_csv(p, dtype={"official_split": object}) if p.exists() else None
+    old_version = int(old["split_version"].iloc[0]) if old is not None and "split_version" in old and len(old) else 1
+    if old is not None and old_version != version:
+        log(f"{site}: split rule changed (version {old_version} -> {version}), committed split rewritten")
+        old = None
+    if old is None:
         computed[SPLIT_COLS].to_csv(p, index=False, compression="gzip")
         return computed
-    old = pd.read_csv(p, dtype={"official_split": object})
     if set(old.frame_id) != set(frames.frame_id):
         raise RuntimeError(f"{site}: committed splits cover {len(old)} frames, the store has {len(frames)}; "
                            f"delete {p.name} only if the store was deliberately rebuilt")
     keep = frames.merge(old[["frame_id", "group", "partition", "round"]], on="frame_id", how="left")
     keep["official_test_kept"] = computed["official_test_kept"].iloc[0] if len(computed) else False
+    keep["split_version"] = old_version
     return keep

@@ -166,12 +166,17 @@ def test_voc_site_store_and_split():
     assert (bx.x2 <= 320).all() and (bx.y2 <= 240).all()                       # clipped to the frame
     row = fr[fr.recording == "train/00002"].iloc[0]
     assert store.read_bytes(row) == (config.RAW / "S1" / "train" / "img" / "00002.jpg").read_bytes()
-    out = splits.split_site("S1", fr)
+    out = splits.split_site("S1", fr)                       # S1 is split by groups over all images
     assert splits.crossing_groups(out) == []
-    assert splits.official_test_intact(out)
+    assert not out.official_test_kept.any() and (out.partition != "excluded").all()
     near = out[out.recording.isin(["train/00000", "test/00000"])]
-    assert near.group.nunique() == 1 and set(near.partition) == {"test", "excluded"}
+    assert near.group.nunique() == 1 and near.partition.nunique() == 1
     assert splits.cross_partition_duplicates(out) == 0
+    kept = splits.split_frames(out.drop(columns=["partition", "round"]), "S1", official_test=True)
+    assert splits.official_test_intact(kept)                # the published-test rule, as used for Anti-UAV
+    near = kept[kept.recording.isin(["train/00000", "test/00000"])]
+    assert set(near.partition) == {"test", "excluded"}
+    assert splits.cross_partition_duplicates(kept) == 0
     assert store.build_site("S1", recs, st, workers=1, log=lambda *a: None)["frames"] == 11   # cached
 
 
@@ -232,6 +237,14 @@ def test_frozen_splits(tmp_path):
     assert (first.set_index("frame_id").partition == again.set_index("frame_id").partition).all()
     with pytest.raises(RuntimeError):
         splits.apply_frozen("S9", fr.iloc[:10], out.iloc[:10])
+    config.SPLIT_VERSION["S9"] = 2                          # a raised version rewrites the committed split once
+    new = splits.split_frames(fr, "S9x", official_test=False)
+    second = splits.apply_frozen("S9", fr, new, log=lambda *a: None)
+    assert (second.set_index("frame_id").partition == new.set_index("frame_id").partition).all()
+    third = splits.apply_frozen("S9", fr, out, log=lambda *a: None)
+    assert (third.set_index("frame_id").partition == new.set_index("frame_id").partition).all()
+    assert int(pd.read_csv(splits.frozen_path("S9")).split_version.iloc[0]) == 2
+    del config.SPLIT_VERSION["S9"]
     splits.frozen_path("S9").unlink()
 
 
@@ -284,3 +297,9 @@ def test_screen_weak_detector_does_not_certify():
     flags, rec, summary = completeness.screen("S1", smp, bx, lambda ims: [np.zeros((0, 5)) for _ in ims], store.read_image)
     assert summary["frames_flagged"] == 0 and summary["screen_recall"] == 0.0
     assert summary["certificates"] == "C1 (C2 and C3 after review)"
+
+
+def test_review_grids(tmp_path):
+    fr, bx = store.load("S1")
+    paths = completeness.review_grids("S1", fr.head(6), bx, store.read_image, tmp_path)
+    assert len(paths) == 2 and all(p.exists() for p in paths)

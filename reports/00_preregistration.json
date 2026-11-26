@@ -11,7 +11,7 @@
       "name": "DUT Anti-UAV",
       "imagery": "RGB images",
       "view": "ground to air",
-      "official_test": true,
+      "official_test": false,
       "multi_box": true,
       "grouping": "near_duplicate",
       "joint": null,
@@ -86,6 +86,9 @@
     4,
     5
   ],
+  "split_version": {
+    "S1": 2
+  },
   "phash": {
     "bits": 64,
     "dup": 8,
@@ -106,7 +109,10 @@
       "ioa_labelled": 0.5,
       "min_side": 8,
       "min_recall": 0.5,
-      "max_sheet": 48
+      "max_sheet": 48,
+      "review_frames": 48,
+      "review_per_sheet": 4,
+      "review_width": 1024
     }
   },
   "protocol": {

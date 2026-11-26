@@ -42,8 +42,11 @@ SITES = {
            "source": {"gdrive": {"train": "1RVsSGPUKTdmoyoPTBTWwroyulLek1eTj",
                                  "val": "1333uEQfGuqTKslRkkeLSCxylh6AQ0X6n",
                                  "test": "1L1zeW1EMDLlXHClSDcCjl3rs_A6sVai0"}},
-           "official_test": True, "multi_box": True, "grouping": "near_duplicate", "joint": None, "role": "federated",
+           "official_test": False, "multi_box": True, "grouping": "near_duplicate", "joint": None, "role": "federated",
            "birds": "not labelled", "licence": "Apache-2.0 (repository)"},
+    # S1 official_test is False: the published train, val and test images share near-duplicate frames of the same
+    # videos (consecutive test images match every other train image; 934 near-duplicate groups that hold a test image
+    # contain 8,796 of the 10,000 images), so keeping the published test set would leave 1,204 images for training.
     "S2": {"name": "Drone-vs-Bird", "reader": "dvb", "imagery": "RGB video", "view": "ground to air",
            "source": {"manual": True, "annotations_git": "https://github.com/wosdetc/challenge.git"},
            "official_test": False, "multi_box": True, "grouping": "recording", "joint": None, "role": "federated",
@@ -72,6 +75,7 @@ OTHER_CLASSES = ("bird", "airplane", "helicopter")   # kept as boxes for false-a
 SEED = 20261115
 SPLIT_FRACTIONS = {"seed": 0.10, "stream": 0.60, "dev": 0.10, "test": 0.20}
 STREAM_ROUNDS = (2, 3, 4, 5)       # round 1 trains on the seed partition
+SPLIT_VERSION = {"S1": 2}          # a site's committed split is rewritten once when its version here is raised (default 1)
 PHASH_BITS = 64                    # 8 x 8 perceptual hash
 PHASH_DUP = 8                      # any two images at Hamming distance <= 8 are near duplicates
 PHASH_CHAIN = 12                   # images adjacent in file order at distance <= 12 belong to the same capture run
@@ -88,6 +92,9 @@ SCREEN = {
     "min_side": 8,                                     # detections smaller than 8 pixels on a side are ignored
     "min_recall": 0.5,                                 # below this recall on labelled drones, no flag proves nothing
     "max_sheet": 48,                                   # flagged detections drawn on the review sheet per site
+    "review_frames": 48,                               # frames drawn for review by eye where the screen is too weak
+    "review_per_sheet": 4,
+    "review_width": 1024,                              # pixels per frame on a review sheet
 }
 
 # ----------------------------------------------------------------------------- protocol defaults carried from plan v2
@@ -113,7 +120,7 @@ def preregistration() -> dict:
         "min_box_side": MIN_BOX_SIDE, "store_version": STORE_VERSION,
         "sites": {s: {k: c[k] for k in ("name", "imagery", "view", "official_test", "multi_box", "grouping", "joint",
                                         "role", "birds")} for s, c in SITES.items()},
-        "split_fractions": SPLIT_FRACTIONS, "stream_rounds": list(STREAM_ROUNDS),
+        "split_fractions": SPLIT_FRACTIONS, "stream_rounds": list(STREAM_ROUNDS), "split_version": SPLIT_VERSION,
         "phash": {"bits": PHASH_BITS, "dup": PHASH_DUP, "chain": PHASH_CHAIN},
         "completeness": {"frames": COMPLETENESS_FRAMES, "screen": SCREEN},
         "protocol": PROTOCOL,

@@ -23,12 +23,12 @@
     "X"
   ],
   "site_sources": {
-    "S1": "train: downloaded train.zip; val: downloaded val.zip; test: downloaded test.zip",
+    "S1": "frame store built earlier",
     "S2": "not yet placed in /content/drive/MyDrive/DUOCERT_Research/raw/S2",
     "S3": "not yet placed in /content/drive/MyDrive/DUOCERT_Research/raw/S3",
-    "S4": "all: downloaded Anti-UAV-RGBT.zip",
-    "S5": "all: downloaded Anti-UAV410.zip",
-    "X": "git commit 442d0c6750708cc221636f7a1fd31cbd8cb0aeb8"
+    "S4": "frame store built earlier",
+    "S5": "frame store built earlier",
+    "X": "frame store built earlier"
   },
-  "git_head_before_commit": "66cb3feef6ae4e349c647ece916162ba13e99c0b"
+  "git_head_before_commit": "54e54b0b15d4379ede14e3aba71605ebdfb77156"
 }
