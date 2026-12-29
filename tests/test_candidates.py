@@ -126,3 +126,24 @@ def test_one_split_on_a_synthetic_round():
 
 def test_ap_with_no_prediction_is_zero():
     assert ev.average_precision(np.zeros(0, bool), np.zeros(0), 4) == (0.0, 0.0)
+
+
+def test_round_tables_on_a_synthetic_round():
+    rng = np.random.default_rng(5)
+    w = synth.make_round(rng, 400, synth.scenario("base"), PROTOCOL)
+    ids = [f"f{i}" for i in range(400)]
+    r, c = np.nonzero(w["mask"])
+    cands = pd.DataFrame({"frame_id": np.array(ids)[r], "x1": w["cand"][r, c, 0], "y1": w["cand"][r, c, 1],
+                          "x2": w["cand"][r, c, 2], "y2": w["cand"][r, c, 3], "conf": w["conf"][r, c]})
+    cands = cands.assign(stability=rng.random(len(cands)), log_area=0.0, aspect=1.0, track_length=1.0,
+                         track_mean_conf=cands.conf, track_residual=0.0, recovered=0.0, cam_share=0.0)
+    gr, gc = np.nonzero(w["gt_mask"])
+    gts = pd.DataFrame({"frame_id": np.array(ids)[gr], "x1": w["gt"][gr, gc, 0], "y1": w["gt"][gr, gc, 1],
+                        "x2": w["gt"][gr, gc, 2], "y2": w["gt"][gr, gc, 3]})
+    prot = {**PROTOCOL, "n_audit": 50, "n_check": 80}
+    out = sc.round_tables(ids, gts, cands, w["u"], prot, 3, 11, label="test")
+    assert out["summary"]["frames"] == 400 and out["summary"]["candidates"] == len(cands)
+    assert len(out["splits"]) == 3 and (out["splits"]["model"] == "test").all()
+    again = sc.round_tables(ids, gts, cands, w["u"], prot, 3, 11, label="test")
+    assert out["splits"].equals(again["splits"])                       # same seed, same splits: paired comparisons
+    assert out["recall"].set_index("size_group").loc["all", "drones"] == len(gts)

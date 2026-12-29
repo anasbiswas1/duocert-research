@@ -1,0 +1,2 @@
+site,frames,imgsz,start,start_hash,epochs,lr0,lrf,warmup_epochs,close_mosaic,seed,seconds,train_images,batches_per_epoch,criterion,train_box_loss,train_cls_loss,train_dfl_loss,val_precision(B),val_recall(B),val_mAP50(B),val_mAP50-95(B),val_box_loss,val_cls_loss,val_dfl_loss,state_hash
+S1,1004,1280,data/round1/seed0/global_step0.pt,a8bfd1670a38c141,10,0.002,0.01,1.0,2,900,183.3,1004,63,IgnoreLoss,1.29411,0.82044,1.0777,0.95426,0.81487,0.88978,0.53869,1.32668,0.8554,1.07093,95c0968caf4b9a89

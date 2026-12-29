@@ -201,3 +201,45 @@ def recall_ceiling(arr: dict, lab: dict, Q: int, tau_c: float, floor_arr: dict |
             row["share_with_box_at_c_low"] = float(hit_floor[sel].mean()) if sel.any() else np.nan
         rows.append(row)
     return pd.DataFrame(rows)
+
+
+# ----------------------------------------------------------------------------- one round, end to end
+def build_round(model_path, paths: list, ids: list, cand_dir, imgsz: int, prot: dict, batch: int, device,
+                log=print) -> tuple[pd.DataFrame, np.ndarray]:
+    """Detector runs (base at c_low, three test-time changes at c_min), stability, Eigen-CAM share and coverage score
+    for one model and one chunk of frames. Every run and the candidate table are cached under cand_dir with the
+    model's weight hash; a rerun with the same model reads them back."""
+    import json
+    from pathlib import Path
+
+    from ultralytics import YOLO
+
+    import train
+    cand_dir = Path(cand_dir)
+    cand_dir.mkdir(parents=True, exist_ok=True)
+    h = train.load_state(model_path)[1]["state_hash"]
+    model = YOLO(str(model_path))
+    runs = {}
+    for name, scale, flip in (("base", 1.0, False),) + TTA:
+        pq, meta = cand_dir / f"{name}.parquet", cand_dir / f"{name}.json"
+        size = tta_imgsz(imgsz, scale)
+        conf = prot["c_low"] if name == "base" else prot["c_min"]
+        want = {"state_hash": h, "imgsz": size, "conf": conf, "flip": flip, "frames": len(ids)}
+        if not (pq.exists() and meta.exists() and json.loads(meta.read_text()) == want):
+            detect(model, paths, ids, size, conf, 0.7, 300, batch, device, flip).to_parquet(pq, index=False)
+            meta.write_text(json.dumps(want))
+        runs[name] = pd.read_parquet(pq)
+        log(f"{name}: image size {size}, {len(runs[name])} boxes at confidence {conf} or more")
+    table_pq, table_meta = cand_dir / "candidates.parquet", cand_dir / "candidates.json"
+    want = {"state_hash": h, "c_min": prot["c_min"], "c_low": prot["c_low"], "imgsz": imgsz, "frames": len(ids)}
+    if not (table_pq.exists() and table_meta.exists() and json.loads(table_meta.read_text()) == want):
+        cands, u = build_candidates(runs["base"], prot["c_min"])
+        kappa = stability(cands, [runs[n] for n, _, _ in TTA])
+        cam = cam_shares(YOLO(str(model_path)).model, paths, ids, cands, imgsz, device, batch=8)
+        add_features(cands, kappa, cam).to_parquet(table_pq, index=False)
+        pd.DataFrame({"frame_id": ids, "u": [float(u.get(f, 0.0)) for f in ids]}).to_parquet(cand_dir / "coverage_score.parquet",
+                                                                                           index=False)
+        table_meta.write_text(json.dumps(want))
+    cands = pd.read_parquet(table_pq)
+    u = pd.read_parquet(cand_dir / "coverage_score.parquet").set_index("frame_id")["u"].reindex(ids).to_numpy()
+    return cands, u

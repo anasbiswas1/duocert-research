@@ -12,6 +12,7 @@ import pandas as pd
 from sklearn.ensemble import GradientBoostingClassifier
 from sklearn.metrics import roc_auc_score
 
+import candidates as cd
 import certify as cf
 
 GB = {"n_estimators": 150, "max_depth": 2, "learning_rate": 0.05, "subsample": 0.8}
@@ -186,5 +187,84 @@ def fig_auroc(splits: pd.DataFrame, path):
     _axes_style(ax)
     ax.legend(fontsize=7, frameon=False, loc="upper center", ncol=3, bbox_to_anchor=(0.5, 1.14))
     fig.tight_layout()
+    fig.savefig(path, dpi=600)
+    plt.close(fig)
+
+
+# ----------------------------------------------------------------------------- one round, end to end
+def round_tables(ids: list, gts: pd.DataFrame, cands: pd.DataFrame, u: np.ndarray, prot: dict, n_splits: int, seed: int,
+                 floor_boxes: pd.DataFrame | None = None, label: str = "") -> dict:
+    """Labels, slots, recall ceiling, and the operator, scorers and certificates over n_splits secret splits."""
+    arr = cd.frame_arrays(ids, cands, gts, prot["Q"])
+    lab = cd.labels(arr, prot["tau_p"], prot["tau_n"], prot["tau_c"])
+    floor = cd.frame_arrays(ids, floor_boxes.reset_index(drop=True), gts, prot["Q"]) if floor_boxes is not None else None
+    rc = cd.recall_ceiling(arr, lab, prot["Q"], prot["tau_c"], floor)
+    slots = cf.make_slots(arr["conf"], arr["mask"], prot["Q"], np.random.default_rng(seed))
+    summary = {"model": label, "frames": len(ids), "drones": len(gts), "candidates": len(cands),
+               "candidates_per_frame": round(len(cands) / max(len(ids), 1), 3),
+               "frames_with_more_than_Q_candidates": round(float((arr["mask"].sum(1) > prot["Q"]).mean()), 3),
+               "slots_filled": round(float((slots >= 0).mean()), 3),
+               "slots_correct": round(float(cf.slot_values(lab["Y"], slots, False).mean()), 3),
+               "slots_touching": round(float(cf.slot_values(lab["W"], slots, False).mean()), 3),
+               "candidates_correct": round(float(lab["Y"][arr["mask"]].mean()), 3) if arr["mask"].any() else np.nan,
+               "frames_uncovered": round(float(lab["Z"].mean()), 3),
+               "frames_with_u_above_0": round(float((np.asarray(u) > 0).mean()), 3),
+               "mean_stability": round(float(cands.stability.mean()), 3) if len(cands) else np.nan,
+               "mean_cam_share": round(float(cands.cam_share.mean()), 3) if len(cands) else np.nan}
+    X = np.zeros(arr["conf"].shape + (len(cd.FEATURES),))
+    X[arr["row"], arr["col"]] = cands[cd.FEATURES].to_numpy()
+    world = {"conf": arr["conf"], "mask": arr["mask"], "Y": lab["Y"], "W": lab["W"], "u": np.asarray(u), "Z": lab["Z"]}
+    splits, importance = run_splits(world, X, prot, n_splits, seed, cd.FEATURES)
+    return {"summary": summary, "recall": rc.assign(model=label), "splits": splits.assign(model=label),
+            "importance": importance.assign(model=label)}
+
+
+def fig_compare(dev_ap: pd.DataFrame, recall: pd.DataFrame, splits: pd.DataFrame, path, models: dict):
+    """Two round-1 models on S1: development AP50 by size, the share of round-2 drones with a candidate, and the
+    AUROC of the scorers and of the coverage score. models maps the model key to its display name."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    groups = ["all", "tiny", "small", "medium"]
+    gname = {"all": "All", "tiny": "Tiny", "small": "Small", "medium": "Medium"}
+    colours = [GREY, BLUE]
+    fig, axes = plt.subplots(1, 3, figsize=(11.0, 3.5))
+    width = 0.38
+    for ax, (table, col, ylabel, title) in zip(axes[:2], (
+            (dev_ap, "ap", "AP50 on the development frames", "Detection quality (development)"),
+            (recall, "share_with_candidate", "Share of drones with a candidate", "Recall ceiling (round 2)"))):
+        for j, ((key, name), colour) in enumerate(zip(models.items(), colours)):
+            sub = table[table.model == key].set_index("size_group")
+            vals = [float(sub.loc[g, col]) if g in sub.index else np.nan for g in groups]
+            xs = np.arange(len(groups)) + (j - 0.5) * width
+            ax.bar(xs, np.nan_to_num(vals), width=width * 0.92, color=colour, label=name)
+            for x, v in zip(xs, vals):
+                ax.text(x, (0 if v != v else v) + 0.012, "n/a" if v != v else f"{v:.2f}", ha="center", va="bottom", fontsize=6)
+        ax.set_xticks(np.arange(len(groups)))
+        drones = table[table.model == list(models)[0]].set_index("size_group")["drones"]
+        ax.set_xticklabels([f"{gname[g]}\n{int(drones.get(g, 0))} drones" for g in groups], fontsize=7.5)
+        ax.set_ylabel(ylabel, fontsize=8.5); ax.set_ylim(0, 1.1); ax.set_title(title, fontsize=9, color="#1F3864")
+        _axes_style(ax)
+    ax = axes[2]
+    items = [("Correct box", "auroc_correct_scorer"), ("Touches a drone", "auroc_touch_scorer"),
+             ("Uncovered frame (u)", "auroc_uncovered_u")]
+    for j, ((key, name), colour) in enumerate(zip(models.items(), colours)):
+        sub = splits[splits.model == key]
+        means = [sub[c].mean() for _, c in items]
+        sds = [sub[c].std(ddof=1) if sub[c].notna().sum() > 1 else 0 for _, c in items]
+        xs = np.arange(len(items)) + (j - 0.5) * width
+        ax.bar(xs, np.nan_to_num(means), width=width * 0.92, color=colour, yerr=np.nan_to_num(sds), capsize=2.5,
+               label=name, error_kw={"lw": 0.8})
+        for x, v, e in zip(xs, means, sds):
+            ax.text(x, (0 if v != v else v) + np.nan_to_num(e) + 0.012, "n/a" if v != v else f"{v:.2f}", ha="center",
+                    va="bottom", fontsize=6)
+    ax.axhline(0.5, color="#222222", lw=0.7, ls=(0, (4, 2)))
+    ax.set_xticks(np.arange(len(items))); ax.set_xticklabels([n for n, _ in items], fontsize=7.5)
+    ax.set_ylabel("AUROC on the pool (mean over splits)", fontsize=8.5); ax.set_ylim(0, 1.1)
+    ax.set_title("Scorers and coverage score (round 2)", fontsize=9, color="#1F3864")
+    _axes_style(ax)
+    handles, labels_ = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels_, loc="lower center", ncol=2, fontsize=8, frameon=False)
+    fig.tight_layout(rect=(0, 0.06, 1, 1))
     fig.savefig(path, dpi=600)
     plt.close(fig)

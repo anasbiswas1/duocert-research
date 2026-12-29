@@ -1,0 +1,9 @@
+size_group,drones,predictions,ap,recall_all_predictions,model
+all,1031,11625,0.4456,0.6246,global
+tiny,117,242,0.2817,0.3761,global
+small,470,4525,0.567,0.766,global
+medium,444,6858,0.3961,0.5405,global
+all,1031,20147,0.8768,0.9467,s1_only
+tiny,117,3809,0.7339,0.8718,s1_only
+small,470,9842,0.8966,0.9489,s1_only
+medium,444,6496,0.8867,0.964,s1_only
