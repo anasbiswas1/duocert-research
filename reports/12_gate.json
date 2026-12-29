@@ -1,0 +1,54 @@
+{
+  "tests_passed": true,
+  "planted_runs": 12,
+  "clean_runs": 12,
+  "expected_runs": 12,
+  "planted_ap50": {
+    "b1|clean round": 0.013,
+    "b1|planted round": 0.2132,
+    "b2|clean round": 0.0267,
+    "b2|planted round": 0.0869,
+    "duocert|clean round": 0.03,
+    "duocert|planted round": 0.1312,
+    "no_c2c3|clean round": 0.027,
+    "no_c2c3|planted round": 0.0686
+  },
+  "planted_found_0.25": {
+    "b1|clean round": 0.0503,
+    "b1|planted round": 0.3578,
+    "b2|clean round": 0.098,
+    "b2|planted round": 0.1752,
+    "duocert|clean round": 0.0974,
+    "duocert|planted round": 0.3062,
+    "no_c2c3|clean round": 0.0585,
+    "no_c2c3|planted round": 0.119
+  },
+  "test_ap50": {
+    "b1|clean round": 0.773,
+    "b1|planted round": 0.7655,
+    "b2|clean round": 0.7545,
+    "b2|planted round": 0.7721,
+    "duocert|clean round": 0.7838,
+    "duocert|planted round": 0.7513,
+    "no_c2c3|clean round": 0.8004,
+    "no_c2c3|planted round": 0.7726
+  },
+  "planted_drones_trained_as_background": {
+    "b1": 0.0,
+    "b2": 0.8302,
+    "duocert": 0.0,
+    "no_c2c3": 0.8736
+  },
+  "planted_test_drones": 1020,
+  "figures": [
+    "12_paper_framework.png",
+    "12_paper_targets.png",
+    "12_paper_validity.png",
+    "12_paper_stress.png",
+    "12_paper_attack.png",
+    "12_paper_ablations.png",
+    "12_paper_rounds.png",
+    "12_paper_one_round.png"
+  ],
+  "passed": true
+}
