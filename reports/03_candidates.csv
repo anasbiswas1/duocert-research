@@ -1,0 +1,2 @@
+site,round,frames,drones,candidates,candidates_per_frame,frames_with_more_than_Q_candidates,slots_filled,slots_correct,slots_touching,candidates_correct,frames_uncovered,frames_with_u_above_0,mean_stability,mean_cam_share
+S1,2,1475,1492,2198,1.49,0.117,0.44,0.154,0.207,0.311,0.54,0.982,0.625,0.002

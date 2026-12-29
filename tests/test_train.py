@@ -280,3 +280,4 @@ def test_matching_and_size_groups():
     assert t.loc["all", "drones"] == 2 and t.loc["tiny", "drones"] == 1 and t.loc["medium", "drones"] == 1
     assert t.loc["medium", "predictions"] == 1              # the unmatched 20-pixel box is small, not medium
     assert t.loc["all", "recall_all_predictions"] == 1.0
+    assert ev.average_precision(np.zeros(0, bool), np.zeros(0), 6) == (0.0, 0.0)   # drones but no prediction

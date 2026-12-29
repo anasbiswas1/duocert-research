@@ -10,6 +10,7 @@ import pandas as pd
 
 SIZE_EDGES = (16.0, 32.0)                       # square root of box area in pixels, as in the dataset cards
 SIZE_GROUPS = ("tiny", "small", "medium")       # side < 16, 16 <= side < 32, side >= 32
+MIN_DRONES_FOR_AP = 30                          # a size group with fewer drones is shown by its count, not by a bar
 AP_X = np.linspace(0.0, 1.0, 101)
 
 
@@ -63,6 +64,8 @@ def average_precision(tp: np.ndarray, conf: np.ndarray, n_gt: int) -> tuple[floa
     """AP and the recall reached by all predictions."""
     if n_gt == 0:
         return float("nan"), float("nan")
+    if len(tp) == 0:                                    # no prediction: nothing is found (Ultralytics also gives 0)
+        return 0.0, 0.0
     order = np.argsort(-np.asarray(conf, float), kind="stable")
     tp = np.asarray(tp, float)[order]
     tpc, fpc = np.cumsum(tp), np.cumsum(1.0 - tp)
@@ -143,24 +146,24 @@ def fig_augmentation(samples, path, names=("Drone (positive)", "Ignore region", 
     n = len(samples)
     cols = 4
     rows = int(np.ceil(n / cols))
-    fig, axes = plt.subplots(rows, cols, figsize=(11.0, 2.9 * rows))
-    style = {0: dict(edgecolor=BLUE, lw=1.2, fill=False),
-             1: dict(edgecolor=ORANGE, lw=1.0, ls=(0, (4, 2)), facecolor=ORANGE, alpha=0.18, fill=True),
-             2: dict(edgecolor=GREEN, lw=1.2, fill=False)}
-    for ax, (img, cls, xyxy) in zip(np.ravel(axes), samples):
+    fig, axes = plt.subplots(rows, cols, figsize=(11.0, 3.35 * rows), squeeze=False)
+    style = {0: dict(edgecolor=BLUE, lw=1.4, fill=False),
+             1: dict(edgecolor=ORANGE, lw=1.6, facecolor=(0.85, 0.55, 0.12, 0.33), fill=True),
+             2: dict(edgecolor=GREEN, lw=1.4, fill=False)}
+    for ax, (img, cls, xyxy) in zip(axes.ravel(), samples):
         ax.imshow(img)
         for c, (x1, y1, x2, y2) in sorted(zip(cls, xyxy), key=lambda t: -t[0]):
             ax.add_patch(Rectangle((x1, y1), x2 - x1, y2 - y1, **style[int(c)]))
         ax.set_xticks([]); ax.set_yticks([])
         ax.set_title(f"{int((cls == 0).sum())} drone, {int((cls == 1).sum())} ignore, {int((cls == 2).sum())} negative",
-                     fontsize=7.5)
-    for ax in np.ravel(axes)[n:]:
+                     fontsize=7.5, pad=4)
+    for ax in axes.ravel()[n:]:
         ax.axis("off")
-    handles = [Patch(edgecolor=BLUE, facecolor="none", label=names[0]),
-               Patch(edgecolor=ORANGE, facecolor=ORANGE, alpha=0.4, label=names[1]),
-               Patch(edgecolor=GREEN, facecolor="none", label=names[2])]
+    handles = [Patch(edgecolor=BLUE, facecolor="none", lw=1.4, label=names[0]),
+               Patch(edgecolor=ORANGE, facecolor=(0.85, 0.55, 0.12, 0.33), lw=1.6, label=names[1]),
+               Patch(edgecolor=GREEN, facecolor="none", lw=1.4, label=names[2])]
     fig.legend(handles=handles, loc="lower center", ncol=3, fontsize=8, frameon=False)
-    fig.tight_layout(rect=(0, 0.04, 1, 1))
+    fig.subplots_adjust(left=0.01, right=0.99, top=0.95, bottom=0.07, wspace=0.04, hspace=0.24)
     fig.savefig(path, dpi=600)
     plt.close(fig)
 
@@ -199,11 +202,13 @@ def fig_dev_ap(table, site_names: dict, path):
     fig, ax = plt.subplots(figsize=(6.4, 3.4))
     width = 0.8 / len(groups)
     for j, (g, colour) in enumerate(zip(groups, [GREY, BRICK, ORANGE, BLUE])):
-        vals = [table[(table.site == s) & (table.size_group == g)]["ap"].iloc[0] for s in sites]
+        rows = [table[(table.site == s) & (table.size_group == g)].iloc[0] for s in sites]
+        vals = [r["ap"] if r["drones"] >= MIN_DRONES_FOR_AP else np.nan for r in rows]
         xs = np.arange(len(sites)) + (j - (len(groups) - 1) / 2) * width
         ax.bar(xs, np.nan_to_num(vals), width=width * 0.92, color=colour, label=labels[g])
-        for x, v in zip(xs, vals):
-            ax.text(x, (0 if v != v else v) + 0.015, "n/a" if v != v else f"{v:.2f}", ha="center", va="bottom", fontsize=6)
+        for x, v, r in zip(xs, vals, rows):
+            ax.text(x, (0 if v != v else v) + 0.015, f"{int(r['drones'])}\ndrones" if v != v else f"{v:.2f}", ha="center",
+                    va="bottom", fontsize=5.5 if v != v else 6, color=GREY if v != v else "black")
     ax.set_xticks(np.arange(len(sites)))
     ax.set_xticklabels([f"{s}\n{site_names.get(s, '')}" for s in sites], fontsize=8)
     ax.set_ylabel("AP50 (development partition)", fontsize=8.5)

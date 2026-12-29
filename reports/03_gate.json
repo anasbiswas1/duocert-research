@@ -1,0 +1,28 @@
+{
+  "tests_passed": true,
+  "model_state_hash": "c6c320e1f7a12458",
+  "candidates_state_hash": "c6c320e1f7a12458",
+  "frames": 1475,
+  "candidates": 2198,
+  "splits": 20,
+  "auroc_correct": {
+    "scorer": 0.8778,
+    "confidence": 0.8239
+  },
+  "auroc_touch": {
+    "scorer": 0.8856,
+    "confidence": 0.7322
+  },
+  "auroc_uncovered_u": 0.4094,
+  "certificates_mean_realised_rate": {
+    "c1": 0.0615,
+    "c2": 0.0,
+    "c3": 0.0626
+  },
+  "certificates_mean_admitted_share": {
+    "c1": 0.0464,
+    "c2": 0.0,
+    "c3": 0.0856
+  },
+  "passed": true
+}
