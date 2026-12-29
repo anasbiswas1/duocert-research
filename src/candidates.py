@@ -134,6 +134,25 @@ def cam_shares(det_model, paths: list, frame_ids: list, cands: pd.DataFrame, img
 
 
 # ----------------------------------------------------------------------------- candidate table and labels
+TAU_AWAY = 0.1      # a weak box overlapping a candidate at this IoU or more says nothing about a missed drone
+
+
+def coverage_away(base: pd.DataFrame, cands: pd.DataFrame, ids: list, c_min: float, tau_away: float = TAU_AWAY) -> np.ndarray:
+    """Coverage score u(x) (Equation 9 of the paper): the strongest weak box (confidence below c_min, from the run at
+    c_low) that overlaps no candidate at IoU tau_away or more; 0 if there is none. Weak boxes on top of a candidate are
+    near copies of a drone already found, so they are left out. Chosen on the development frames (notebook 05)."""
+    weak = base[base.conf < c_min]
+    cb = {f: g[BOX].to_numpy(float) for f, g in cands.groupby("frame_id")}
+    out = {}
+    for f, g in weak.groupby("frame_id"):
+        w = g[BOX].to_numpy(float)
+        conf = g.conf.to_numpy(float)
+        c = cb.get(f)
+        keep = np.ones(len(w), bool) if c is None or len(c) == 0 else cf.iou_matrix(w[None], c[None])[0].max(1) < tau_away
+        out[f] = float(conf[keep].max()) if keep.any() else 0.0
+    return np.array([out.get(f, 0.0) for f in ids])
+
+
 def build_candidates(base: pd.DataFrame, c_min: float) -> tuple[pd.DataFrame, pd.Series]:
     """Candidates (conf >= c_min) and the coverage score u per frame (Equation 11: the strongest box below c_min)."""
     cands = base[base.conf >= c_min].reset_index(drop=True)
@@ -207,7 +226,7 @@ def recall_ceiling(arr: dict, lab: dict, Q: int, tau_c: float, floor_arr: dict |
 def build_round(model_path, paths: list, ids: list, cand_dir, imgsz: int, prot: dict, batch: int, device,
                 log=print) -> tuple[pd.DataFrame, np.ndarray]:
     """Detector runs (base at c_low, three test-time changes at c_min), stability, Eigen-CAM share and coverage score
-    for one model and one chunk of frames. Every run and the candidate table are cached under cand_dir with the
+    (coverage_away) for one model and one chunk of frames. Every run and the candidate table are cached under cand_dir with the
     model's weight hash; a rerun with the same model reads them back."""
     import json
     from pathlib import Path
@@ -241,5 +260,5 @@ def build_round(model_path, paths: list, ids: list, cand_dir, imgsz: int, prot: 
                                                                                            index=False)
         table_meta.write_text(json.dumps(want))
     cands = pd.read_parquet(table_pq)
-    u = pd.read_parquet(cand_dir / "coverage_score.parquet").set_index("frame_id")["u"].reindex(ids).to_numpy()
+    u = coverage_away(runs["base"], cands, ids, prot["c_min"], prot.get("tau_away", TAU_AWAY))
     return cands, u

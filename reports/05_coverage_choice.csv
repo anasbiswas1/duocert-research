@@ -1,0 +1,5 @@
+score,tau_away,dev_frames,dev_uncovered,auroc_uncovered,chosen
+every weak box,inf,1028,98,0.5479811279350449,False
+weak boxes overlapping no candidate at IoU 0.3 or more,0.3,1028,98,0.6103576914636822,False
+weak boxes overlapping no candidate at IoU 0.1 or more,0.1,1028,98,0.6177638797454466,True
+weak boxes overlapping no candidate at IoU 0.01 or more,0.01,1028,98,0.6140607856045643,False

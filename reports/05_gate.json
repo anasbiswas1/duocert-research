@@ -1,0 +1,42 @@
+{
+  "tests_passed": true,
+  "first_redraws_equal_notebook_03b_c1_c3": true,
+  "redraws_per_round": 1000,
+  "working_verdicts": {
+    "s1_s1only/c1": "within",
+    "s1_s1only/c2": "within",
+    "s1_s1only/c3": "within",
+    "s1_global/c1": "within",
+    "s1_global/c2": "within",
+    "s1_global/c3": "within",
+    "s4_global/c1": "within",
+    "s5_global/c1": "within"
+  },
+  "broken_verdicts": {
+    "s1_s1only/triage_calibration/c1": "flagged",
+    "s1_s1only/triage_calibration/c3": "flagged",
+    "s1_s1only/confident_audit/c1": "within",
+    "s1_s1only/confident_audit/c2": "flagged",
+    "s1_s1only/confident_audit/c3": "flagged",
+    "s1_global/triage_calibration/c1": "flagged",
+    "s1_global/triage_calibration/c3": "flagged",
+    "s1_global/confident_audit/c1": "within",
+    "s1_global/confident_audit/c2": "flagged",
+    "s1_global/confident_audit/c3": "flagged",
+    "s4_global/triage_calibration/c1": "flagged",
+    "s4_global/confident_audit/c1": "flagged",
+    "s5_global/triage_calibration/c1": "flagged",
+    "s5_global/confident_audit/c1": "flagged"
+  },
+  "coverage_tau_away": {
+    "tau_away": 0.1,
+    "chosen_on_development": 0.1,
+    "dev_auroc": {
+      "every weak box": 0.548,
+      "weak boxes overlapping no candidate at IoU 0.3 or more": 0.6104,
+      "weak boxes overlapping no candidate at IoU 0.1 or more": 0.6178,
+      "weak boxes overlapping no candidate at IoU 0.01 or more": 0.6141
+    }
+  },
+  "passed": true
+}

@@ -147,3 +147,13 @@ def test_round_tables_on_a_synthetic_round():
     again = sc.round_tables(ids, gts, cands, w["u"], prot, 3, 11, label="test")
     assert out["splits"].equals(again["splits"])                       # same seed, same splits: paired comparisons
     assert out["recall"].set_index("size_group").loc["all", "drones"] == len(gts)
+
+
+def test_coverage_score_leaves_out_weak_boxes_on_candidates():
+    base = pd.concat([_boxes("a", [[0, 0, 10, 10], [1, 1, 11, 11], [50, 50, 60, 60]], [0.9, 0.04, 0.01]),
+                      _boxes("b", [[0, 0, 10, 10], [2, 0, 12, 10]], [0.8, 0.03]),
+                      _boxes("c", [[5, 5, 9, 9]], [0.002])], ignore_index=True)
+    cands = base[base.conf >= 0.05].reset_index(drop=True)
+    u = cd.coverage_away(base, cands, ["a", "b", "c", "d"], 0.05)
+    assert u == pytest.approx([0.01, 0.0, 0.002, 0.0])
+    assert cd.coverage_away(base, cands, ["a"], 0.05, tau_away=1.01) == pytest.approx([0.04])
