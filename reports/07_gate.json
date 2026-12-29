@@ -1,0 +1,19 @@
+{
+  "tests_passed": true,
+  "test_runs": 24,
+  "expected_runs": 24,
+  "test_ap50_mean": {
+    "b1": 0.773,
+    "b2": 0.7545,
+    "b5": 0.778,
+    "duocert": 0.7838,
+    "local": 0.7811,
+    "no_c2c3": 0.8004,
+    "r1": 0.814,
+    "r2": 0.8399,
+    "round1": 0.7681
+  },
+  "b5_mean_realised_rate": 0.0646,
+  "b5_mean_admitted": 838.3,
+  "passed": true
+}

@@ -413,3 +413,45 @@ def fig_stage1(dev: pd.DataFrame, quality: pd.DataFrame, start_ap: float, path, 
     fig.tight_layout()
     fig.savefig(path, dpi=600)
     plt.close(fig)
+
+
+def fig_one_round(test: pd.DataFrame, sizes: pd.DataFrame, quality: pd.DataFrame, start: dict, path, methods: list):
+    """(a) Test AP50 after one round for every method, one dot per seed; (b) test AP50 on tiny drones; (c) wrong drone
+    labels against drones trained as background on the round's frames (mean over seeds)."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    fig, axes = plt.subplots(1, 3, figsize=(13.4, 4.3), gridspec_kw={"width_ratios": [1.3, 1.3, 1.0]})
+    xs = np.arange(len(methods))
+    for ax, table, col, title, ref in ((axes[0], test, "ap50", "(a) Test AP50 after one round", start["test_ap50"]),
+                                       (axes[1], sizes[sizes.size_group == "tiny"], "ap", "(b) Test AP50, tiny drones", start["test_ap50_tiny"])):
+        for x, m in zip(xs, methods):
+            v = table.loc[table.method == m, col].to_numpy()
+            ax.bar(x, v.mean(), width=0.62, color=METHOD_COLOURS[m])
+            ax.scatter(np.full(v.size, x) + np.linspace(-0.12, 0.12, v.size), v, s=9, color="#1A1A1A", zorder=3)
+            ax.text(x, v.max() + 0.005, f"{v.mean():.3f}", ha="center", va="bottom", fontsize=6)
+        ax.axhline(ref, color="#222222", lw=0.7, ls=(0, (4, 2)))
+        ax.text(-0.45, ref + 0.002, "round-1 model", ha="left", va="bottom", fontsize=6)
+        vals = table[table.method.isin(methods)][col]
+        ax.set_ylim(max(0, min(ref, vals.min()) - 0.05), min(1, vals.max() + 0.04))
+        ax.set_xticks(xs); ax.set_xticklabels([METHOD_SHORT[m] for m in methods], fontsize=6.6)
+        ax.set_ylabel("AP50 on the test frames", fontsize=8.5)
+        ax.set_title(title, fontsize=9, color="#1F3864")
+        _style(ax)
+    ax = axes[2]
+    q = quality.groupby("method").mean(numeric_only=True)
+    for m in methods:
+        if m not in q.index:
+            continue
+        ax.scatter(q.loc[m, "drones_background"] / q.loc[m, "drones"], q.loc[m, "share_wrong_positives"], s=38,
+                   color=METHOD_COLOURS[m], zorder=3)
+        ax.annotate(METHOD_SHORT[m].replace("\n", " "), (q.loc[m, "drones_background"] / q.loc[m, "drones"], q.loc[m, "share_wrong_positives"]),
+                    xytext=(4, 3), textcoords="offset points", fontsize=6)
+    ax.set_xlabel("Share of the round's drones trained as background", fontsize=8)
+    ax.set_ylabel("Share of drone labels that are wrong", fontsize=8)
+    ax.set_xlim(left=-0.02); ax.set_ylim(bottom=-0.002)
+    ax.set_title("(c) The two kinds of label error", fontsize=9, color="#1F3864")
+    _style(ax)
+    fig.tight_layout()
+    fig.savefig(path, dpi=600)
+    plt.close(fig)
