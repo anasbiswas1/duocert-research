@@ -1,0 +1,32 @@
+{
+  "python": "3.13.18",
+  "ultralytics": "8.4.213",
+  "torch": "2.14.1+cu130",
+  "scikit-learn": "1.6.1",
+  "numpy": "2.4.6",
+  "pandas": "2.2.3",
+  "smoke": false,
+  "seed_run": 0,
+  "redraws_copies": 500,
+  "redraws_settings": 300,
+  "protocol": {
+    "tau_p": 0.3,
+    "tau_c": 0.3,
+    "tau_n": 0.1,
+    "Q": 3,
+    "c_min": 0.05,
+    "c_low": 0.001,
+    "alpha": 0.1,
+    "beta": 0.1,
+    "gamma": 0.1,
+    "n_audit": 100,
+    "triage_share": 0.1,
+    "n_check": 200,
+    "costs": {
+      "c_f": 1.0,
+      "c_v": 0.15,
+      "c_d": 0.5
+    }
+  },
+  "git_head_before_commit": "9819b5f9d9c9c83b3a4b2e7ad4349c7b94865818"
+}
