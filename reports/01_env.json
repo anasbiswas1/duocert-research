@@ -1,0 +1,19 @@
+{
+  "python": "3.13.18",
+  "ultralytics": "8.4.213",
+  "torch": "2.14.1+cu130",
+  "torchvision": "0.29.1+cu130",
+  "numpy": "2.4.6",
+  "pandas": "2.2.3",
+  "gpu": "NVIDIA L4",
+  "cpu_count": 12,
+  "smoke": false,
+  "seed_run": 0,
+  "imgsz": 1280,
+  "batch": 16,
+  "K": 5,
+  "E": 2,
+  "workers": 8,
+  "training_minutes": 40.0,
+  "git_head_before_commit": "4ea098edec5a9219b405fd4f4578395191898163"
+}

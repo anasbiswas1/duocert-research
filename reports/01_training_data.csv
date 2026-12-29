@@ -1,0 +1,7 @@
+site,name,partition,frames,drone_boxes,label_files,bad_label_lines,share_tiny,share_small,share_medium
+S1,DUT Anti-UAV,seed,1004,1016,1004,0,0.098,0.397,0.505
+S1,DUT Anti-UAV,dev,1028,1031,1028,0,0.113,0.456,0.431
+S4,Anti-UAV (RGB),seed,5748,5624,5748,0,0.0,0.0,1.0
+S4,Anti-UAV (RGB),dev,6055,5711,6055,0,0.001,0.001,0.998
+S5,Anti-UAV410,seed,6378,6331,6378,0,0.27,0.222,0.508
+S5,Anti-UAV410,dev,9140,8987,9140,0,0.343,0.149,0.508

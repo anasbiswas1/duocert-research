@@ -1,0 +1,4 @@
+site,frames,predictions,predictions_at_c_min,frames_with_prediction_at_c_min,conf_floor,state_hash,file
+S1,1028,11625,1118,665,0.001,c6c320e1f7a12458,data/round1/seed0/predictions_dev_S1.parquet
+S4,6055,13367,6762,5104,0.001,c6c320e1f7a12458,data/round1/seed0/predictions_dev_S4.parquet
+S5,9140,69691,13730,8203,0.001,c6c320e1f7a12458,data/round1/seed0/predictions_dev_S5.parquet

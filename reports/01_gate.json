@@ -1,0 +1,29 @@
+{
+  "tests_passed": true,
+  "sites": [
+    "S1",
+    "S4",
+    "S5"
+  ],
+  "local_steps": 15,
+  "local_steps_expected": 15,
+  "criterion_in_every_step": [
+    "IgnoreLoss"
+  ],
+  "augmentation_samples_with_ignore_box": 5,
+  "augmentation_samples_with_negative_box": 8,
+  "round1_state_hash": "c6c320e1f7a12458",
+  "round1_step": 5,
+  "dev_sites_evaluated": 3,
+  "dev_ap50": {
+    "S1": 0.4438,
+    "S4": 0.9055,
+    "S5": 0.7967
+  },
+  "dev_ap50_from_export": {
+    "S1": 0.4456,
+    "S4": 0.9047,
+    "S5": 0.7927
+  },
+  "passed": true
+}
