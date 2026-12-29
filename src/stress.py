@@ -173,7 +173,8 @@ def fig_stress(validity: pd.DataFrame, fates: pd.DataFrame, path):
     ax.legend(fontsize=7, frameon=False, ncol=3, loc="upper left")
     ax = axes[1]
     groups = [(c, "all") for c in conds] + ([("planted", "planted")] if "planted" in conds else [])
-    labels = [COND_NAMES[c] + ("\n(planted drones)" if g == "planted" else "\n(all drones)") for c, g in groups]
+    short = {"clean": "Clean round", "planted": "Bird-like\ndrones planted", "fog": "Fog", "low_light": "Low light"}
+    labels = [short[c] + ("\n(planted drones)" if g == "planted" else "\n(all drones)") for c, g in groups]
     for j, (m, colour, name) in enumerate((("b2", "#D98C1F", "B2: naive self-training"), ("duocert", "#2E6DA4", "DuoCert"))):
         vals = []
         for c, g in groups:
@@ -191,7 +192,9 @@ def fig_stress(validity: pd.DataFrame, fates: pd.DataFrame, path):
         a.grid(axis="y", color="#E3E6EB", lw=0.5)
         for edge in ("top", "right"):
             a.spines[edge].set_visible(False)
-        a.tick_params(labelsize=7.5)
+        a.tick_params(axis="y", labelsize=7.5)
+    axes[0].tick_params(axis="x", labelsize=7.5)
+    axes[1].tick_params(axis="x", labelsize=6.8)
     fig.tight_layout()
     fig.savefig(path, dpi=600)
     plt.close(fig)

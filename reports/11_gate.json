@@ -1,0 +1,13 @@
+{
+  "tests_passed": true,
+  "result_figures_redrawn": [
+    "08_stress.png",
+    "11_rounds.png",
+    "11_one_round.png"
+  ],
+  "figures": [
+    "11_framework.png",
+    "11_targets.png"
+  ],
+  "passed": true
+}
