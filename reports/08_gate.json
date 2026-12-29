@@ -1,0 +1,32 @@
+{
+  "tests_passed": true,
+  "redraws": 1000,
+  "verdicts": {
+    "clean/c1": "within",
+    "clean/c2": "within",
+    "clean/c3": "within",
+    "planted/c1": "within",
+    "planted/c2": "within",
+    "planted/c3": "within",
+    "fog/c1": "within",
+    "fog/c2": "within",
+    "fog/c3": "within",
+    "low_light/c1": "within",
+    "low_light/c2": "within",
+    "low_light/c3": "within"
+  },
+  "background_share": {
+    "clean/all/b2": 0.2486,
+    "clean/all/duocert": 0.0457,
+    "fog/all/b2": 0.3357,
+    "fog/all/duocert": 0.0246,
+    "low_light/all/b2": 0.354,
+    "low_light/all/duocert": 0.0126,
+    "planted/all/b2": 0.3794,
+    "planted/all/duocert": 0.0008,
+    "planted/planted/b2": 0.8305,
+    "planted/planted/duocert": 0.0029
+  },
+  "planted_drones": 430,
+  "passed": true
+}
