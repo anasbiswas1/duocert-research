@@ -1,0 +1,20 @@
+{
+  "tests_passed": true,
+  "runs": 15,
+  "expected_runs": 15,
+  "every_drone_accounted": true,
+  "budget_matched": true,
+  "dev_ap50_mean": {
+    "b1": 0.8897,
+    "b2": 0.8979,
+    "duocert": 0.8962,
+    "no_c2c3": 0.8907,
+    "local": 0.8927
+  },
+  "duocert_minus_b2_mean": -0.0017,
+  "duocert_minus_b1_mean": 0.0065,
+  "c1_mean_realised_rate": 0.0481,
+  "c2_mean_realised_rate": 0.0802,
+  "b2_threshold": 0.3,
+  "passed": true
+}
