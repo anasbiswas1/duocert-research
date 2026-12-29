@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "written_before_test_data": true,
+  "stage1_evidence": {
+    "dev_ap50_mean": {
+      "b1": 0.8897,
+      "b2": 0.8979,
+      "duocert": 0.8962,
+      "no_c2c3": 0.8907,
+      "local": 0.8927
+    },
+    "duocert_minus_b2": -0.0017,
+    "duocert_minus_b1": 0.0065,
+    "note": "Stage 1 used the coverage score over every weak box; Stage 2 uses tau_away below"
+  },
+  "coverage_score": {
+    "tau_away": 0.1,
+    "chosen_on_development": 0.1,
+    "dev_auroc": {
+      "every weak box": 0.548,
+      "weak boxes overlapping no candidate at IoU 0.3 or more": 0.6104,
+      "weak boxes overlapping no candidate at IoU 0.1 or more": 0.6178,
+      "weak boxes overlapping no candidate at IoU 0.01 or more": 0.6141
+    }
+  },
+  "freeze_rule": "after rounds 2 to 5, on the development frames: freeze when DuoCert's mean AP50 after round 5 is at least B2's",
+  "site": "S1",
+  "rounds": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "methods": [
+    "b1",
+    "b2",
+    "duocert"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "start_model": "data/round1_s1only/seed0/round1_S1.pt",
+  "start_model_hash": "95c0968caf4b9a89",
+  "protocol": {
+    "tau_p": 0.3,
+    "tau_c": 0.3,
+    "tau_n": 0.1,
+    "Q": 3,
+    "c_min": 0.05,
+    "c_low": 0.001,
+    "alpha": 0.1,
+    "beta": 0.1,
+    "gamma": 0.1,
+    "n_audit": 100,
+    "triage_share": 0.1,
+    "n_check": 200,
+    "costs": {
+      "c_f": 1.0,
+      "c_v": 0.15,
+      "c_d": 0.5
+    },
+    "tau_away": 0.1
+  },
+  "b2_threshold": 0.3,
+  "training": {
+    "epochs_per_round": 10,
+    "pool_cap": 2500,
+    "optimizer": "AdamW",
+    "lr0": 0.002,
+    "lrf": 0.01,
+    "warmup_epochs": 1.0,
+    "warmup_bias_lr": 0.0,
+    "close_mosaic": 2,
+    "batch": 16,
+    "imgsz": 1280,
+    "train_seed": "1000 k + 200 + round",
+    "start_of_round": "the method's model from the previous round"
+  },
+  "random_generators": {
+    "split": "[SEED + 3, k] in round 2, [SEED + 3, k, round] later; scorer seed SEED + 3 + 10 k + 1000 (round - 2)",
+    "b1_frames": "[SEED + 5, k] in round 2, [SEED + 5, k, round] later",
+    "training_sample": "[SEED + 7, k, round]"
+  },
+  "evaluation": {
+    "development": "S1 development partition after every round",
+    "test": "S1 test partition, read only after the freeze"
+  },
+  "decision": "freeze",
+  "stage2_evidence": {
+    "dev_ap50_round5_mean": {
+      "b1": 0.9143,
+      "b2": 0.8952,
+      "duocert": 0.9008
+    },
+    "duocert_minus_b2": 0.0057,
+    "duocert_minus_b1": -0.0135,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  }
+}

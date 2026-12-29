@@ -1,0 +1,58 @@
+{
+  "tests_passed": true,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "rounds": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "decision": "freeze",
+  "dev_ap50_round5_mean": {
+    "b1": 0.9143,
+    "b2": 0.8952,
+    "duocert": 0.9008
+  },
+  "replay_verdicts": {
+    "round2/c1": "within",
+    "round2/c2": "within",
+    "round2/c3": "within",
+    "round3/c1": "within",
+    "round3/c2": "within",
+    "round3/c3": "within",
+    "round4/c1": "within",
+    "round4/c2": "within",
+    "round4/c3": "within",
+    "round5/c1": "within",
+    "round5/c2": "within",
+    "round5/c3": "within"
+  },
+  "every_drone_accounted": true,
+  "runs": 15,
+  "expected_runs": 15,
+  "test_ap50_mean": {
+    "b1": 0.8445,
+    "b2": 0.8216,
+    "duocert": 0.8411,
+    "round1": 0.7681
+  },
+  "duocert_minus_b2": {
+    "mean_diff": 0.0195,
+    "ci_low": 0.01,
+    "ci_high": 0.0289,
+    "wilcoxon_p": 0.0625
+  },
+  "duocert_minus_b1": {
+    "mean_diff": -0.0034,
+    "ci_low": -0.0192,
+    "ci_high": 0.0191,
+    "wilcoxon_p": 0.625
+  },
+  "passed": true
+}
