@@ -1,0 +1,28 @@
+{
+  "tests_passed": true,
+  "working_and_replay_rows": 48,
+  "verdicts": {
+    "within": 48
+  },
+  "largest_mean_rate_over_level": 0.858,
+  "largest_null_check_over_bound": 1.0077,
+  "failed_once": [],
+  "failed_twice": [],
+  "admission_below_floor": [],
+  "broken_copies_caught": {
+    "C1 positive labels": [
+      "b_base_quiet_audit",
+      "b_bird_like_triage_calibration"
+    ],
+    "C2 frame coverage": [
+      "b_base_sure_audit",
+      "b_bird_like_sure_audit"
+    ],
+    "C3 certified negatives": [
+      "b_base_quiet_audit",
+      "b_base_sure_audit"
+    ]
+  },
+  "planted_bug_caught": true,
+  "passed": true
+}

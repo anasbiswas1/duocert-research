@@ -1,0 +1,20 @@
+{
+  "python": "3.13.18",
+  "numpy": "2.4.6",
+  "scipy": "1.16.3",
+  "pandas": "2.2.3",
+  "matplotlib": "3.10.0",
+  "pytest": "9.2.0",
+  "cpu_count": 12,
+  "gpu": "not used",
+  "repetitions_per_setting": 2000,
+  "frames_per_round": 1200,
+  "settings": {
+    "working": 14,
+    "replay": 2,
+    "broken": 5
+  },
+  "mc_version": "1",
+  "seed": 20261115,
+  "git_head_before_commit": "a19b019bda97e92b6817ba8682776f072965ce0e"
+}

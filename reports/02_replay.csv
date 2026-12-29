@@ -1,0 +1,7 @@
+setting,label,scenario,copy,replay,frames,audited,certificate,level,repetitions,mean_rate,mc_error,low,high,verdict,exceed_share,exceed_mean_excess,power,admits_share,smallest_admission,admission_floor,plan_floor,null_check,null_check_error,null_check_bound
+r_base,Replay: base,base,working,True,1200,100,C1 positive labels,0.1,2000,0.0718,0.0011,0.07,0.0736,within,0.2295,0.0412,0.8106,0.9515,0.1109,0.099,0.11,0.9785,0.0155,1.0
+r_base,Replay: base,base,working,True,1200,100,C2 frame coverage,0.1,2000,0.064,0.0015,0.0616,0.0663,within,0.414,0.0318,0.3532,0.5135,0.498,0.099,0.099,0.0986,0.0007,0.1
+r_base,Replay: base,base,working,True,1200,100,C3 certified negatives,0.1,2000,0.0763,0.0011,0.0746,0.078,within,0.3055,0.0321,0.7843,0.923,0.1112,0.099,0.11,0.9845,0.0133,1.0
+r_bird_like,Replay: confident wrong boxes,bird_like,working,True,1200,100,C1 positive labels,0.1,2000,0.0016,0.0007,0.0005,0.0027,within,0.003,0.4448,0.0007,0.003,0.1167,0.099,0.11,0.0205,0.0084,1.0
+r_bird_like,Replay: confident wrong boxes,bird_like,working,True,1200,100,C2 frame coverage,0.1,2000,0.0782,0.0012,0.0762,0.0802,within,0.3845,0.0298,0.5988,0.7105,0.6694,0.099,0.099,0.0979,0.0007,0.1
+r_bird_like,Replay: confident wrong boxes,bird_like,working,True,1200,100,C3 certified negatives,0.1,2000,0.0028,0.0007,0.0016,0.004,within,0.007,0.2953,0.0018,0.007,0.1112,0.099,0.11,0.0397,0.0103,1.0

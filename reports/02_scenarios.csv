@@ -1,0 +1,10 @@
+scenario,drones_per_frame,candidates_per_frame,frames_with_more_than_Q_candidates,slots_filled,slots_correct,slots_touching,frames_uncovered
+Base,1.034,2.112,0.148,0.635,0.283,0.308,0.178
+Clustered candidates,1.03,1.959,0.14,0.57,0.271,0.516,0.194
+Tied scores,1.028,2.088,0.138,0.63,0.281,0.306,0.178
+Mostly empty slots,0.308,0.303,0.0,0.101,0.086,0.087,0.05
+Many uncovered drones,1.013,1.622,0.084,0.506,0.132,0.146,0.556
+Confident wrong boxes,1.044,2.11,0.144,0.634,0.268,0.286,0.19
+Low-confidence drones,1.026,1.8,0.096,0.555,0.261,0.315,0.209
+No drone anywhere,0.0,0.994,0.018,0.325,0.0,0.0,0.0
+Every frame uncovered,1.235,1.396,0.058,0.443,0.063,0.069,1.0
