@@ -246,8 +246,8 @@ def fig_compare(dev_ap: pd.DataFrame, recall: pd.DataFrame, splits: pd.DataFrame
         ax.set_ylabel(ylabel, fontsize=8.5); ax.set_ylim(0, 1.1); ax.set_title(title, fontsize=9, color="#1F3864")
         _axes_style(ax)
     ax = axes[2]
-    items = [("Correct box", "auroc_correct_scorer"), ("Touches a drone", "auroc_touch_scorer"),
-             ("Uncovered frame (u)", "auroc_uncovered_u")]
+    items = [("Correct box\n(scorer)", "auroc_correct_scorer"), ("Touches a drone\n(scorer)", "auroc_touch_scorer"),
+             ("Uncovered frame\n(coverage score u)", "auroc_uncovered_u")]
     for j, ((key, name), colour) in enumerate(zip(models.items(), colours)):
         sub = splits[splits.model == key]
         means = [sub[c].mean() for _, c in items]
@@ -259,6 +259,7 @@ def fig_compare(dev_ap: pd.DataFrame, recall: pd.DataFrame, splits: pd.DataFrame
             ax.text(x, (0 if v != v else v) + np.nan_to_num(e) + 0.012, "n/a" if v != v else f"{v:.2f}", ha="center",
                     va="bottom", fontsize=6)
     ax.axhline(0.5, color="#222222", lw=0.7, ls=(0, (4, 2)))
+    ax.text(len(items) - 0.5, 0.51, "chance", ha="right", va="bottom", fontsize=6, color="#222222")
     ax.set_xticks(np.arange(len(items))); ax.set_xticklabels([n for n, _ in items], fontsize=7.5)
     ax.set_ylabel("AUROC on the pool (mean over splits)", fontsize=8.5); ax.set_ylim(0, 1.1)
     ax.set_title("Scorers and coverage score (round 2)", fontsize=9, color="#1F3864")
