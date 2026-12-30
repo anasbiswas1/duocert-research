@@ -1,5 +1,5 @@
-"""CPU tests of the site X transfer measures: the fixed sample, drone AP50 by light, drones found, birds called drones
-and boxes in videos without drones.
+"""CPU tests of the site X transfer measures: the centre rule and the overlap rule, the fixed sample, drone AP by light,
+drones found, birds called drones, boxes in videos without drones and the box-size check.
 Run: python -m pytest -q tests/test_transfer.py"""
 import sys
 from pathlib import Path
@@ -22,10 +22,18 @@ def _preds(rows):
 
 
 def test_perfect_drone_detector_that_ignores_birds():
-    m = tf.measures(_preds([["d1", 0, 0, 10, 10, 0.9], ["d2", 10, 10, 20, 20, 0.8]]), BOXES, FRAMES)
-    assert m["ap50_drone"] > 0.99 and m["ap50_drone_visible"] > 0.99 and m["ap50_drone_thermal"] > 0.99
-    assert m["drones_found_0.25"] == 1.0 and m["birds_called_drone_0.25"] == 0.0
-    assert m["boxes_non_drone_videos_0.25_per_1000"] == 0.0 and m["false_boxes_drone_videos_0.5_per_1000"] == 0.0
+    for rule, key in (("centre", "ap_drone"), ("iou", "ap50_drone")):
+        m = tf.measures(_preds([["d1", 0, 0, 10, 10, 0.9], ["d2", 10, 10, 20, 20, 0.8]]), BOXES, FRAMES, rule=rule)
+        assert m[key] > 0.99 and m[f"{key}_visible"] > 0.99 and m[f"{key}_thermal"] > 0.99
+        assert m["drones_found_0.25"] == 1.0 and m["birds_called_drone_0.25"] == 0.0
+        assert m["boxes_non_drone_videos_0.25_per_1000"] == 0.0 and m["false_boxes_drone_videos_0.5_per_1000"] == 0.0
+
+
+def test_small_box_inside_a_loose_label_counts_only_under_the_centre_rule():
+    p = _preds([["d1", 3, 3, 7, 7, 0.9], ["b1", 24, 24, 27, 27, 0.6]])
+    c = tf.measures(p, BOXES, FRAMES, rule="centre"); o = tf.measures(p, BOXES, FRAMES, rule="iou")
+    assert c["drones_found_0.25"] == 0.5 and o["drones_found_0.25"] == 0.0
+    assert c["birds_called_drone_0.5"] == 1.0 and o["birds_called_drone_0.5"] == 0.0
 
 
 def test_bird_called_a_drone_and_boxes_in_other_videos():
@@ -37,6 +45,13 @@ def test_bird_called_a_drone_and_boxes_in_other_videos():
     assert m["drones_found_0.25"] == 0.5 and np.isclose(m["false_boxes_drone_videos_0.5_per_1000"], 500.0)
 
 
+def test_centre_matching_is_one_to_one():
+    gt = np.array([[0, 0, 20, 20], [5, 5, 25, 25]], float)
+    pred = np.array([[8, 8, 12, 12], [9, 9, 13, 13], [10, 10, 14, 14]], float)
+    m = tf.match_centre_frame(pred, np.array([0.9, 0.8, 0.7]), gt)
+    assert sorted(m[m >= 0].tolist()) == [0, 1] and (m == -1).sum() == 1
+
+
 def test_sample_is_fixed_and_capped():
     fr = pd.DataFrame({"frame_id": [f"r{r}/{i:03d}" for r in range(3) for i in range(7)],
                        "recording": [f"r{r}" for r in range(3) for _ in range(7)]})
@@ -44,6 +59,8 @@ def test_sample_is_fixed_and_capped():
     assert len(a) == 12 and a.frame_id.tolist() == b.frame_id.tolist() and a.groupby("recording").size().max() == 4
 
 
-def test_card():
+def test_card_and_box_sizes():
     card = tf.sample_card(FRAMES, BOXES)
     assert set(card.video_class) == {"drone", "bird", "airplane"} and card.frames.sum() == 4
+    sizes = tf.box_sizes(_preds([["d1", 3, 3, 7, 7, 0.9]]), BOXES, FRAMES)
+    assert len(sizes) == 1 and np.isclose(sizes.width_ratio.iloc[0], 0.4)

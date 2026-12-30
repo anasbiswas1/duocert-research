@@ -541,17 +541,17 @@ def fig_attack(planted_eval, test_eval, targets, path, methods=ATTACK_METHODS):
 
 def fig_transfer(table, path, methods=("b1", "b2", "duocert")):
     """Site X, never seen in training, scored with the round-5 detectors of each method (a dot per seed, a large marker at
-    the mean; dashed line: the round-1 model): (a) drone AP50 on visible frames; (b) on thermal frames; (c) the share of
-    labelled birds called drones at confidence 0.25 or more; (d) boxes at confidence 0.5 or more per 1,000 frames of the
-    bird, airplane and helicopter videos."""
+    the mean; dashed line: the round-1 model), a target hit when a box's centre lies inside its label: (a) drone AP on
+    visible frames; (b) on thermal frames; (c) the share of labelled birds called drones at confidence 0.25 or more;
+    (d) boxes at confidence 0.5 or more per 1,000 frames of the bird, airplane and helicopter videos."""
     plt = _setup()
     t = table[table.seed >= 0]
     r1 = table[table.method == "round1"]
     methods = [m for m in methods if m in set(t.method)]
     fig = plt.figure(figsize=(WIDTH, 4.0))
     gs = fig.add_gridspec(2, 2, hspace=0.75, wspace=0.12)
-    panels = (("ap50_drone_visible", "Drone AP50, visible frames", "(a) Drones, visible light", "{:.3f}"),
-              ("ap50_drone_thermal", "Drone AP50, thermal frames", "(b) Drones, thermal light", "{:.3f}"),
+    panels = (("ap_drone_visible", "Drone AP, visible frames", "(a) Drones, visible light", "{:.3f}"),
+              ("ap_drone_thermal", "Drone AP, thermal frames", "(b) Drones, thermal light", "{:.3f}"),
               ("birds_called_drone_0.25", "Share of birds called drones", "(c) Birds called drones", "{:.2f}"),
               ("boxes_non_drone_videos_0.5_per_1000", "Boxes per 1,000 frames", "(d) Boxes in videos with no drone", "{:.0f}"))
     for i, (col, xlabel, title, fmt) in enumerate(panels):

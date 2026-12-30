@@ -1,0 +1,21 @@
+{
+  "python": "3.13.18",
+  "numpy": "2.4.6",
+  "pandas": "2.2.3",
+  "scipy": "1.16.3",
+  "cpu_count": 2,
+  "smoke": false,
+  "seed_run": 0,
+  "seeds": 5,
+  "methods": [
+    "b1",
+    "b2",
+    "duocert"
+  ],
+  "round_final": 5,
+  "per_recording": 10,
+  "main_rule": "centre",
+  "iou_drone": 0.5,
+  "iou_other": 0.3,
+  "git_head_before_commit": "f8f63082eeb6c82f1c0eaad66157266e8ca1e7f4"
+}
