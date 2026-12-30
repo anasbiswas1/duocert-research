@@ -1,0 +1,47 @@
+{
+  "tests_passed": true,
+  "models": 16,
+  "expected_models": 16,
+  "sample_frames": 6488,
+  "mean": {
+    "ap50_drone": {
+      "b1": 0.0105,
+      "b2": 0.0139,
+      "duocert": 0.0098,
+      "round1": 0.0076
+    },
+    "ap50_drone_visible": {
+      "b1": 0.0114,
+      "b2": 0.013,
+      "duocert": 0.0115,
+      "round1": 0.0086
+    },
+    "ap50_drone_thermal": {
+      "b1": 0.0183,
+      "b2": 0.0424,
+      "duocert": 0.0155,
+      "round1": 0.0133
+    },
+    "birds_called_drone_0.25": {
+      "b1": 0.0031,
+      "b2": 0.0074,
+      "duocert": 0.0068,
+      "round1": 0.0037
+    },
+    "boxes_non_drone_videos_0.5_per_1000": {
+      "b1": 250.8205,
+      "b2": 291.6887,
+      "duocert": 292.324,
+      "round1": 181.5776
+    }
+  },
+  "plan_rule_fewer_birds_called_drones_than_b2": {
+    "duocert_minus_b2": -0.0006,
+    "interval": [
+      -0.0017,
+      0.0004
+    ],
+    "seeds_duocert_fewer": 2
+  },
+  "passed": true
+}

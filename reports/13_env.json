@@ -1,0 +1,25 @@
+{
+  "python": "3.13.18",
+  "ultralytics": "8.4.213",
+  "torch": "2.14.1+cu130",
+  "scikit-learn": "1.6.1",
+  "numpy": "2.4.6",
+  "pandas": "2.2.3",
+  "scipy": "1.16.3",
+  "gpu": "NVIDIA L4",
+  "cpu_count": 12,
+  "smoke": false,
+  "seed_run": 0,
+  "seeds": 5,
+  "methods": [
+    "b1",
+    "b2",
+    "duocert"
+  ],
+  "round_final": 5,
+  "per_recording": 10,
+  "imgsz": 1280,
+  "iou_drone": 0.5,
+  "iou_other": 0.3,
+  "git_head_before_commit": "7a478c2aaca2db2bab5bae2ed693825506eb9824"
+}

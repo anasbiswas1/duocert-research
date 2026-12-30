@@ -537,3 +537,53 @@ def fig_attack(planted_eval, test_eval, targets, path, methods=ATTACK_METHODS):
                columnspacing=1.1, handletextpad=0.4)
     fig.savefig(path, dpi=600, bbox_inches="tight", pad_inches=0.03)
     plt.close(fig)
+
+
+def fig_transfer(table, path, methods=("b1", "b2", "duocert")):
+    """Site X, never seen in training, scored with the round-5 detectors of each method (a dot per seed, a large marker at
+    the mean; dashed line: the round-1 model): (a) drone AP50 on visible frames; (b) on thermal frames; (c) the share of
+    labelled birds called drones at confidence 0.25 or more; (d) boxes at confidence 0.5 or more per 1,000 frames of the
+    bird, airplane and helicopter videos."""
+    plt = _setup()
+    t = table[table.seed >= 0]
+    r1 = table[table.method == "round1"]
+    methods = [m for m in methods if m in set(t.method)]
+    fig = plt.figure(figsize=(WIDTH, 4.0))
+    gs = fig.add_gridspec(2, 2, hspace=0.75, wspace=0.12)
+    panels = (("ap50_drone_visible", "Drone AP50, visible frames", "(a) Drones, visible light", "{:.3f}"),
+              ("ap50_drone_thermal", "Drone AP50, thermal frames", "(b) Drones, thermal light", "{:.3f}"),
+              ("birds_called_drone_0.25", "Share of birds called drones", "(c) Birds called drones", "{:.2f}"),
+              ("boxes_non_drone_videos_0.5_per_1000", "Boxes per 1,000 frames", "(d) Boxes in videos with no drone", "{:.0f}"))
+    for i, (col, xlabel, title, fmt) in enumerate(panels):
+        ax = fig.add_subplot(gs[i // 2, i % 2])
+        vals = {m: t.loc[t.method == m, col].to_numpy(float) for m in methods}
+        ref = float(r1[col].iloc[0]) if len(r1) else None
+        for j, m in enumerate(methods):
+            v = vals[m][~np.isnan(vals[m])]
+            if not v.size:
+                continue
+            y = len(methods) - 1 - j
+            ax.scatter(v, np.full(v.size, y), s=6, color=COLOURS[m], alpha=0.6, lw=0, zorder=3)
+            ax.scatter([v.mean()], [y], s=28, color=COLOURS[m], marker=MARKERS[m], edgecolor="white", lw=0.5, zorder=4)
+            ax.text(v.mean(), y + 0.22, fmt.format(v.mean()), ha="center", va="bottom", fontsize=FS_SMALL, color="#333333",
+                    zorder=5, bbox=dict(fc="white", ec="none", pad=0.25, alpha=0.9))
+        if ref is not None and ref == ref:
+            ax.axvline(ref, color="#222222", lw=0.6, ls=(0, (4, 2)), zorder=2)
+        ax.set_yticks(range(len(methods)))
+        if i % 2 == 0:
+            ax.set_yticklabels([NAMES[m] for m in methods][::-1])
+        else:
+            ax.tick_params(labelleft=False)
+        ax.set_ylim(-0.6, len(methods) - 0.25)
+        ax.set_xlabel(xlabel)
+        allv = [x for v in vals.values() for x in v if x == x] + ([ref] if ref is not None and ref == ref else [])
+        lo, hi = min(allv), max(allv)
+        span = max(hi - lo, 0.02 if hi <= 1 else 2.0)
+        ax.set_xlim(lo - 0.15 * span, hi + 0.15 * span)
+        _plain(ax, grid="x")
+        _title(ax, title)
+    from matplotlib.lines import Line2D
+    fig.legend(handles=[Line2D([], [], color="#222222", lw=0.6, ls=(0, (4, 2)), label="Round-1 model")], loc="lower center",
+               bbox_to_anchor=(0.55, -0.04), frameon=False)
+    fig.savefig(path, dpi=600, bbox_inches="tight", pad_inches=0.03)
+    plt.close(fig)
