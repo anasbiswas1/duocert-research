@@ -1,0 +1,56 @@
+{
+  "tests_passed": true,
+  "seeds": 5,
+  "expected_runs": 20,
+  "planted_runs": 20,
+  "clean_runs": 20,
+  "unchanged_planted_runs": 20,
+  "unchanged_clean_runs": 20,
+  "planted_ap50": {
+    "b1|clean round": 0.0157,
+    "b1|planted round": 0.2188,
+    "b2|clean round": 0.0279,
+    "b2|planted round": 0.0897,
+    "duocert|clean round": 0.0294,
+    "duocert|planted round": 0.1311,
+    "no_c2c3|clean round": 0.0333,
+    "no_c2c3|planted round": 0.0772
+  },
+  "planted_found_0.25": {
+    "b1|clean round": 0.0561,
+    "b1|planted round": 0.3551,
+    "b2|clean round": 0.0925,
+    "b2|planted round": 0.1588,
+    "duocert|clean round": 0.1049,
+    "duocert|planted round": 0.2908,
+    "no_c2c3|clean round": 0.0708,
+    "no_c2c3|planted round": 0.1025
+  },
+  "test_ap50": {
+    "b1|clean round": 0.7681,
+    "b1|planted round": 0.767,
+    "b2|clean round": 0.7699,
+    "b2|planted round": 0.7837,
+    "duocert|clean round": 0.7743,
+    "duocert|planted round": 0.761,
+    "no_c2c3|clean round": 0.8037,
+    "no_c2c3|planted round": 0.7746
+  },
+  "test_false_boxes_per_1000": {
+    "b1|clean round": 114.4584,
+    "b1|planted round": 146.5995,
+    "b2|clean round": 170.8816,
+    "b2|planted round": 122.3174,
+    "duocert|clean round": 156.9773,
+    "duocert|planted round": 212.2922,
+    "no_c2c3|clean round": 67.0025,
+    "no_c2c3|planted round": 66.398
+  },
+  "planted_drones_trained_as_background": {
+    "b1": 0.0,
+    "b2": 0.8321,
+    "duocert": 0.0,
+    "no_c2c3": 0.8842
+  },
+  "passed": true
+}

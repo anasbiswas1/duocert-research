@@ -466,7 +466,8 @@ def _pairs(ax, clean, planted, methods, ref, xlabel, show_labels=True, fmt="{:.3
             ax.scatter(v, np.full(v.size, y), s=5, color=COLOURS[m], alpha=0.55, lw=0, zorder=3)
             ax.scatter([v.mean()], [y], s=30, marker=MARKERS[m], zorder=4, lw=0.9,
                        facecolor=COLOURS[m] if filled else "white", edgecolor=COLOURS[m])
-            ax.text(v.mean(), y + dy, fmt.format(v.mean()), ha="center", va=va, fontsize=FS_SMALL, color="#333333")
+            ax.text(v.mean(), y + dy, fmt.format(v.mean()), ha="center", va=va, fontsize=FS_SMALL, color="#333333", zorder=5,
+                    bbox=dict(fc="white", ec="none", pad=0.25, alpha=0.9))
     if ref is not None and ref == ref:
         ax.axvline(ref, color="#222222", lw=0.6, ls=(0, (4, 2)), zorder=1)
     ax.set_yticks(range(len(methods)))
@@ -488,8 +489,8 @@ def fig_attack(planted_eval, test_eval, targets, path, methods=ATTACK_METHODS):
     from matplotlib.lines import Line2D
     from matplotlib.patches import Patch
     methods = [m for m in methods if m in set(targets.method)]
-    fig = plt.figure(figsize=(WIDTH, 4.7))
-    gs = fig.add_gridspec(2, 2, hspace=0.62, wspace=0.12, width_ratios=[1, 1])
+    fig = plt.figure(figsize=(WIDTH, 5.2))
+    gs = fig.add_gridspec(2, 2, hspace=0.55, wspace=0.12, width_ratios=[1, 1])
     pe = planted_eval[planted_eval.seed >= 0]
     r1 = planted_eval[planted_eval.method == "round1"]
     te = test_eval[test_eval.seed >= 0]
