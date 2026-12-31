@@ -1,0 +1,19 @@
+{
+  "rule": "the longer schedule only if its development AP50, averaged over the sites with equal weight, is higher by 0.01 or more",
+  "dev_ap50_site_mean": {
+    "long": 0.814,
+    "plan": 0.7073
+  },
+  "dev_ap50_by_site": {
+    "plan/S1": 0.602,
+    "plan/S4": 0.7249,
+    "plan/S5": 0.7948,
+    "long/S1": 0.6878,
+    "long/S4": 0.9429,
+    "long/S5": 0.8114
+  },
+  "chosen": "long",
+  "steps": 10,
+  "model": "data/federated/round1.pt",
+  "state_hash": "a839ee9996efacc8"
+}

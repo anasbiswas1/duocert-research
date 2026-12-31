@@ -1,0 +1,24 @@
+{
+  "python": "3.13.18",
+  "ultralytics": "8.4.213",
+  "torch": "2.14.1+cu130",
+  "scikit-learn": "1.6.1",
+  "numpy": "2.4.6",
+  "pandas": "2.2.3",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "cpu_count": 48,
+  "smoke": false,
+  "sites": [
+    "S1",
+    "S4",
+    "S5"
+  ],
+  "schedules": {
+    "plan": 5,
+    "long": 10
+  },
+  "local_epochs": 2,
+  "imgsz": 1280,
+  "replay_redraws": 1000,
+  "git_head_before_commit": "89161a5225d70126086622393d2d5fc0357aa321"
+}

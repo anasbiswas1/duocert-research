@@ -1,0 +1,10 @@
+site,condition,frames,drones,planted_drones,donor_crops
+S1,fog,1475,1492,0,200
+S1,low_light,1475,1492,0,200
+S1,planted,1475,1492,402,200
+S4,fog,1977,1902,0,200
+S4,low_light,1977,1902,0,200
+S4,planted,1977,1902,624,200
+S5,fog,2112,2072,0,200
+S5,low_light,2112,2072,0,200
+S5,planted,2112,2072,628,200

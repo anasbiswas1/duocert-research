@@ -1,0 +1,241 @@
+{
+  "version": 1,
+  "written_before_test_data": true,
+  "design": "DuoCert federated run, design for review, version 2 (31 December 2026)",
+  "sites": [
+    "S1",
+    "S4",
+    "S5"
+  ],
+  "site_names": {
+    "S1": "S1 DUT Anti-UAV",
+    "S4": "S4 Anti-UAV (visible)",
+    "S5": "S5 Anti-UAV410 (thermal)"
+  },
+  "frame_rate": {
+    "S1": "images, all kept",
+    "S4": "one frame per second: every fifth stored frame of each recording, in frame order",
+    "S5": "one frame per second: every fifth stored frame of each recording, in frame order"
+  },
+  "frames": {
+    "S1/dev/0": 1028,
+    "S1/seed/1": 1004,
+    "S1/stream/2": 1475,
+    "S1/stream/3": 1581,
+    "S1/stream/4": 1470,
+    "S1/stream/5": 1457,
+    "S1/test/0": 1985,
+    "S4/dev/0": 1215,
+    "S4/excluded/0": 395,
+    "S4/seed/1": 1152,
+    "S4/stream/2": 1977,
+    "S4/stream/3": 2010,
+    "S4/stream/4": 2039,
+    "S4/stream/5": 1814,
+    "S4/test/0": 4280,
+    "S5/dev/0": 1831,
+    "S5/excluded/0": 496,
+    "S5/seed/1": 1281,
+    "S5/stream/2": 2112,
+    "S5/stream/3": 2068,
+    "S5/stream/4": 2304,
+    "S5/stream/5": 2289,
+    "S5/test/0": 5199
+  },
+  "federation": {
+    "steps_per_round": 5,
+    "local_epochs": 2,
+    "weights": "training frames of each site",
+    "averaged": "all floating-point weights and BatchNorm running statistics; batch counters reset"
+  },
+  "round1": {
+    "rule": "the longer schedule only if its development AP50, averaged over the sites with equal weight, is higher by 0.01 or more",
+    "dev_ap50_site_mean": {
+      "long": 0.814,
+      "plan": 0.7073
+    },
+    "dev_ap50_by_site": {
+      "plan/S1": 0.602,
+      "plan/S4": 0.7249,
+      "plan/S5": 0.7948,
+      "long/S1": 0.6878,
+      "long/S4": 0.9429,
+      "long/S5": 0.8114
+    },
+    "chosen": "long",
+    "steps": 10,
+    "model": "data/federated/round1.pt",
+    "state_hash": "a839ee9996efacc8"
+  },
+  "certificates": {
+    "S1": [
+      "c1",
+      "c2",
+      "c3"
+    ],
+    "S4": [
+      "c1"
+    ],
+    "S5": [
+      "c1"
+    ]
+  },
+  "protocol": {
+    "tau_p": 0.3,
+    "tau_c": 0.3,
+    "tau_n": 0.1,
+    "Q": 3,
+    "c_min": 0.05,
+    "c_low": 0.001,
+    "alpha": 0.1,
+    "beta": 0.1,
+    "gamma": 0.1,
+    "n_audit": 100,
+    "triage_share": 0.1,
+    "n_check": 200,
+    "tau_away": 0.1,
+    "costs": {
+      "c_f": 1.0,
+      "c_v": 0.15,
+      "c_d": 0.5
+    }
+  },
+  "human_budget_per_site_round": {
+    "audited_frames": 100,
+    "triage_share": 0.1,
+    "checks": 200
+  },
+  "methods": {
+    "headline": [
+      "duocert",
+      "b2",
+      "b1"
+    ],
+    "references": [
+      "r1",
+      "r2"
+    ]
+  },
+  "method_definitions": {
+    "duocert": "human labels plus the labels admitted by each site's certificates; regions not certified are skipped by the loss",
+    "b1": "the same human cost as DuoCert at that site and round, spent on fully labelled frames",
+    "b2": "B1's labelled frames plus the detector's boxes at the site's threshold or more on every other frame",
+    "r1": "its own detector's boxes that a hidden label confirms as correct, with DuoCert's audit and triage design (notebook 07)",
+    "r2": "every hidden stream label"
+  },
+  "seeds": {
+    "headline": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "references": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "planted": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "rounds": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "training": {
+    "cap_per_site": 2500,
+    "epochs_per_round": 10,
+    "optimizer": "AdamW",
+    "lr0": 0.002,
+    "lrf": 0.01,
+    "warmup": "1 epoch in the first step of each round",
+    "close_mosaic": "the last step of each round",
+    "imgsz": 1280,
+    "batch": 16,
+    "start_of_round": "the method's shared model from the previous round",
+    "list_rule": "every frame a person labelled (seed frames and frames labelled within the method's human budget), then machine-labelled frames that are not fully ignored, drawn at random up to the cap; R2 draws 2,500 of its frames"
+  },
+  "b2_threshold": {
+    "S1": 0.3,
+    "S4": 0.3,
+    "S5": 0.5
+  },
+  "random_generators": {
+    "split": "[SEED + 23, k, site index, round]",
+    "scorer_seed": "SEED + 23 + 10 k + 100 site index + 1000 (round - 2)",
+    "b1_frames": "[SEED + 29, k, site index, round]",
+    "training_sample": "[SEED + 31, k, site index, round]",
+    "local_step_seed": "1000 k + 100 round + 10 step + site index",
+    "site_index": {
+      "S1": 0,
+      "S4": 1,
+      "S5": 2
+    },
+    "dev_curve_frames": "[SEED + 41, site index] (reports/14_devcurve.csv)",
+    "planted_q4": "donors [SEED + 37, 0], round r [SEED + 37, r]"
+  },
+  "evaluation": {
+    "test": "S1, S4 and S5 test partitions at the federated rate, read in notebook 15 only after this file is committed",
+    "headline_measure": "AP50 after round 5 (Ultralytics validation, confidence floor 0.001), averaged over S1, S4 and S5 with equal weight",
+    "site_x": "notebook 13's sample (reports/13_sample.csv), centre rule of notebook 13b",
+    "dev_curve": "300 development frames per site after every round"
+  },
+  "pass_rules": {
+    "q1_headline": "DuoCert above B1 and above B2 on the site-averaged test AP50: exact two-sided Wilcoxon signed-rank test over 10 paired seeds, Holm correction over the two",
+    "q1_tiny": "DuoCert's mean gain over B2 on tiny-drone AP (averaged over S1 and S5) larger than on all drones",
+    "q1_false_boxes": "DuoCert minus B2 in boxes at score 0.5 or more that match no drone, per 1,000 test frames, averaged over sites: mean below zero with its 95% bootstrap interval below zero",
+    "q2_validity": "mean realised error within the level (one-sided 95% check) at every site and round; rounds 3 to 5 for DuoCert seeds 0 to 2",
+    "q2_broken_copy": "flagged at every site where wrong boxes exist",
+    "q3_birds": "DuoCert minus B2 in birds called drones at site X at score 0.25: mean below zero with its 95% bootstrap interval below zero",
+    "other": "mean paired difference over seeds with a 95% bootstrap interval; intervals inside a site also resample whole recordings"
+  },
+  "replay": {
+    "round2_redraws": 1000,
+    "rounds_3_to_5": {
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "redraws": 1000
+    }
+  },
+  "planted_q4": {
+    "site": "S1",
+    "rounds": [
+      3,
+      4,
+      5
+    ],
+    "share_of_frames": 0.3,
+    "donors": "200 drone crops of side 16 or more from S1 seed frames",
+    "recipe": "notebook 08 (stress.bird_like, stress.plant)",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "methods": [
+      "duocert",
+      "b2",
+      "b1"
+    ]
+  }
+}

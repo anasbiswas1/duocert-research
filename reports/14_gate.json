@@ -1,0 +1,47 @@
+{
+  "tests_passed": true,
+  "round1_local_steps": 45,
+  "round1_local_steps_expected": 45,
+  "round1_choice": "long",
+  "working_verdicts": {
+    "S1/working/c1": "within",
+    "S1/working/c2": "within",
+    "S1/working/c3": "within",
+    "S1/fog/c1": "within",
+    "S1/fog/c2": "within",
+    "S1/fog/c3": "within",
+    "S1/low_light/c1": "within",
+    "S1/low_light/c2": "within",
+    "S1/low_light/c3": "within",
+    "S1/planted/c1": "within",
+    "S1/planted/c2": "within",
+    "S1/planted/c3": "within",
+    "S4/working/c1": "within",
+    "S4/fog/c1": "within",
+    "S4/low_light/c1": "within",
+    "S4/planted/c1": "within",
+    "S5/working/c1": "within",
+    "S5/fog/c1": "within",
+    "S5/low_light/c1": "within",
+    "S5/planted/c1": "within"
+  },
+  "broken_copy_verdicts": {
+    "S1/c1": "within",
+    "S1/c2": "flagged",
+    "S1/c3": "flagged",
+    "S4/c1": "flagged",
+    "S5/c1": "flagged"
+  },
+  "pooled_verdicts": {
+    "S1/this site's audit": "within",
+    "S1/pooled audits": "flagged",
+    "S4/this site's audit": "within",
+    "S4/pooled audits": "within",
+    "S5/this site's audit": "within",
+    "S5/pooled audits": "within",
+    "all sites/pooled audits": "within"
+  },
+  "protocol_written": true,
+  "test_frames_read": false,
+  "passed": true
+}
