@@ -1,6 +1,6 @@
 {
  "runs_planned": 40,
- "runs_finished": 15,
+ "runs_finished": 18,
  "finished": [
   "duocert_k0",
   "b2_k0",
@@ -16,6 +16,9 @@
   "b1_k3",
   "duocert_k4",
   "b2_k4",
-  "b1_k4"
+  "b1_k4",
+  "duocert_k5",
+  "b2_k5",
+  "b1_k5"
  ]
 }
