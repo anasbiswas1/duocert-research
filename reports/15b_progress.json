@@ -1,7 +1,8 @@
 {
  "runs_planned": 10,
- "runs_finished": 1,
+ "runs_finished": 2,
  "finished": [
-  "duocert3_k0"
+  "duocert3_k0",
+  "duocert3_k1"
  ]
 }
