@@ -1,0 +1,13 @@
+method,seed,site,size_group,drones,predictions,ap,recall_all_predictions
+duocert3,0,S1,all,2005,50773,0.7444,0.8673
+duocert3,0,S1,tiny,137,4875,0.5715,0.7591
+duocert3,0,S1,small,826,28468,0.7538,0.8886
+duocert3,0,S1,medium,1042,17430,0.7575,0.8647
+duocert3,0,S4,all,4005,9633,0.9191,0.9423
+duocert3,0,S4,tiny,2,269,0.0,0.0
+duocert3,0,S4,small,45,950,0.7415,0.9778
+duocert3,0,S4,medium,3958,8414,0.9213,0.9424
+duocert3,0,S5,all,5097,39493,0.7642,0.8428
+duocert3,0,S5,tiny,1478,21358,0.5436,0.7693
+duocert3,0,S5,small,1086,11770,0.7522,0.826
+duocert3,0,S5,medium,2533,6365,0.879,0.893
