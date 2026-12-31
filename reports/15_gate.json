@@ -1,0 +1,17 @@
+{
+  "tests_passed": true,
+  "runs_planned": 40,
+  "runs_finished": 40,
+  "site_rounds_labelled": 480,
+  "site_rounds_expected": 480,
+  "every_drone_accounted": true,
+  "test_ap50_site_mean": {
+    "b1": 0.8073,
+    "b2": 0.811,
+    "duocert": 0.8047,
+    "r1": 0.8167,
+    "r2": 0.8253,
+    "round1": 0.7453
+  },
+  "passed": true
+}
