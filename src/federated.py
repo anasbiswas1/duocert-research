@@ -140,6 +140,47 @@ def training_list(human: list, machine: list, cap: int, rng) -> list:
     return sorted(human + list(machine))
 
 
+# ----------------------------------------------------------------------------- labels kept on Drive (a run resumes in a new session)
+def label_records(ids: list, meta: pd.DataFrame, rows: dict, full, human: set) -> pd.DataFrame:
+    """One record per frame a method trains on in a round: its YOLO label text (rounds.yolo_text) and whether a person
+    labelled it, a machine labelled it, or it is fully ignored (left out of training)."""
+    m = meta.set_index("frame_id")
+    out = []
+    for i, rs in sorted(rows.items()):
+        f = ids[i]
+        fl = bool(full[i]) if full is not None else False
+        kind = "human" if i in human else ("ignored" if fully_ignored(rs, fl) else "machine")
+        out.append({"frame_id": f, "ext": m.loc[f, "ext"], "kind": kind,
+                    "text": rounds.yolo_text(rs, fl, int(m.loc[f, "width"]), int(m.loc[f, "height"]))})
+    return pd.DataFrame(out, columns=["frame_id", "ext", "kind", "text"])
+
+
+def materialise(out_dir, records: pd.DataFrame, image_dir) -> tuple[list, list]:
+    """Writes a round's label files and image links into a method's training folder on the runtime disk; returns the
+    image paths of the human-labelled and of the machine-labelled frames. Fully ignored frames are not written."""
+    import yolo_io
+    out_dir = Path(out_dir)
+    (out_dir / "images").mkdir(parents=True, exist_ok=True)
+    (out_dir / "labels").mkdir(parents=True, exist_ok=True)
+    hum, mac = [], []
+    for r in records.itertuples(index=False):
+        if r.kind == "ignored":
+            continue
+        stem = yolo_io.file_stem(r.frame_id)
+        img = out_dir / "images" / f"{stem}{r.ext}"
+        if not img.is_symlink() and not img.exists():
+            img.symlink_to(Path(image_dir) / f"{stem}{r.ext}")
+        (out_dir / "labels" / f"{stem}.txt").write_text(r.text)
+        (hum if r.kind == "human" else mac).append(img)
+    return hum, mac
+
+
+def empty_candidates() -> pd.DataFrame:
+    import candidates as cd
+    return pd.DataFrame({c: pd.Series(dtype=float) for c in ["x1", "y1", "x2", "y2", "conf"] + cd.FEATURES}).assign(
+        frame_id=pd.Series(dtype=object))
+
+
 # ----------------------------------------------------------------------------- one site's scores in one redraw
 def site_scores(world: dict, X: np.ndarray, prot: dict, rng, fit: int) -> dict:
     """The steps of replay.draw (working copy) up to the C1 inputs: split, triage, scorers, slots and the audited slot
@@ -260,7 +301,7 @@ def fig_validity(validity: pd.DataFrame, pooled: pd.DataFrame, path, level: floa
     rows = [("working", "c1", "Working copy (C1)", "#2E6DA4"), ("fog", "c1", "Fog", "#6B6B6B"),
             ("low_light", "c1", "Low light", "#4D4D4D"), ("planted", "c1", "Bird-like drones planted", "#1B7837"),
             ("confident_audit", "c1", "Broken copy: surest frames audited", "#A93226")]
-    fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.3), gridspec_kw={"width_ratios": [1.6, 1]})
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.3), gridspec_kw={"width_ratios": [1.5, 1.1]})
     ax = axes[0]
     w = 0.15
     for i, (cond, cert, name, colour) in enumerate(rows):
@@ -289,7 +330,7 @@ def fig_validity(validity: pd.DataFrame, pooled: pd.DataFrame, path, level: floa
     ax2.axhline(level, color="black", lw=0.8, ls="--")
     ax2.set_xticks(np.arange(len(sites)))
     ax2.set_xticklabels(sites, fontsize=7)
-    ax2.set_title("(b) Own audit against one pooled calibration", fontsize=8.5, loc="left")
+    ax2.set_title("(b) Own audit or one pooled calibration", fontsize=8.5, loc="left")
     ax2.legend(fontsize=6.3, frameon=False, loc="upper left")
     ax2.tick_params(labelsize=7)
     for a in axes:

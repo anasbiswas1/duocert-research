@@ -103,3 +103,28 @@ def test_generators_differ_by_site_round_and_seed():
     assert len(seeds) == 120 and min(np.diff(sorted(seeds))) >= 2           # the second scorer uses seed + 1
     local = {fd.local_seed(k, r, j, s) for k in range(10) for r in range(1, 6) for j in range(10) for s in fd.SITE_INDEX}
     assert len(local) == 10 * 5 * 10 * 3
+
+
+def test_label_records_round_trip(tmp_path, world):
+    w, X = world
+    res = fd.certify_site(w, X, PROT, np.random.default_rng([2, 2]), 12, COSTS, certs=("c1",))
+    rows, full = rd.targets_duocert(w, res, "duocert")
+    N = w["conf"].shape[0]
+    ids = [f"S4/r/{i * 20:06d}" for i in range(N)]
+    meta = pd.DataFrame({"frame_id": ids, "ext": ".jpg", "width": 640, "height": 512})
+    recs = fd.label_records(ids, meta, rows, full, set(map(int, res["A"])))
+    assert len(recs) == len(rows) and (recs.kind == "human").sum() == len(res["A"])
+    assert ((recs.kind == "ignored") == [fd.fully_ignored(rows[i], bool(full[i])) for i in sorted(rows)]).all()
+    src = tmp_path / "src"; src.mkdir()
+    hum, mac = fd.materialise(tmp_path / "out", recs, src)
+    assert len(hum) == len(res["A"]) and len(mac) == int((recs.kind == "machine").sum())
+    ref = tmp_path / "ref"
+    paths = rd.write_round(ref, ids, meta, rows, full, src)
+    for p in paths:
+        stem = Path(p).stem
+        got = tmp_path / "out" / "labels" / f"{stem}.txt"
+        assert not got.exists() or got.read_text() == (ref / "labels" / f"{stem}.txt").read_text()
+    e = fd.empty_candidates()
+    world_e, X_e = rd.world_from(ids[:5], pd.DataFrame({"frame_id": ids[:2], "x1": [1.0, 2.0], "y1": [1.0, 2.0], "x2": [9.0, 9.0],
+                                                         "y2": [9.0, 9.0]}), e, np.zeros(5), PROT)
+    assert world_e["gt_mask"].sum() == 2 and not world_e["mask"].any()
