@@ -1,0 +1,11 @@
+{
+  "tests_passed": true,
+  "runs_planned": 15,
+  "runs_finished": 15,
+  "clean_models_scored": 15,
+  "every_drone_accounted": true,
+  "replay_verdicts": {
+    "within": 27
+  },
+  "passed": true
+}

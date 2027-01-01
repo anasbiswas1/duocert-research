@@ -1,0 +1,41 @@
+{
+  "python": "3.13.18",
+  "ultralytics": "8.4.213",
+  "torch": "2.14.1+cu130",
+  "numpy": "2.4.6",
+  "pandas": "2.2.3",
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "smoke": false,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "planted": {
+    "site": "S1",
+    "rounds": [
+      3,
+      4,
+      5
+    ],
+    "share_of_frames": 0.3,
+    "donors": "200 drone crops of side 16 or more from S1 seed frames",
+    "recipe": "notebook 08 (stress.bird_like, stress.plant)",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "methods": [
+      "duocert",
+      "b2",
+      "b1"
+    ]
+  },
+  "protocol": "reports/14_protocol.json",
+  "git_head_before_commit": "b56d495698460f0cd374b89c30b214d0c6f12ef4"
+}
