@@ -1,0 +1,38 @@
+{
+  "tests_passed": true,
+  "seeds_per_method": {
+    "b1": 10,
+    "b2": 10,
+    "duocert": 10,
+    "duocert3": 10,
+    "r1": 5,
+    "r2": 5
+  },
+  "pass_rules": {
+    "duocert3": {
+      "q1_headline": false,
+      "q1_tiny": true,
+      "q1_false_boxes": false,
+      "q3_birds": false
+    },
+    "duocert": {
+      "q1_headline": false,
+      "q1_tiny": false,
+      "q1_false_boxes": false,
+      "q3_birds": false
+    }
+  },
+  "replay_verdicts": {
+    "within": 126
+  },
+  "replay_flagged": [],
+  "seeds_expected": {
+    "duocert3": 10,
+    "duocert": 10,
+    "b2": 10,
+    "b1": 10,
+    "r1": 5,
+    "r2": 5
+  },
+  "passed": true
+}

@@ -1,0 +1,104 @@
+{
+  "duocert3": {
+    "run": "notebook 15b: C1, C2 and C3 at every site",
+    "q1_headline": {
+      "duocert_minus_b1": {
+        "mean_diff": -0.0008324674123226794,
+        "ci": [
+          -0.004975052245451074,
+          0.003352488038473346
+        ],
+        "seeds_won": 5,
+        "seeds": 10,
+        "wilcoxon_p": 0.6953125,
+        "holm_p": 0.6953125,
+        "passed": false
+      },
+      "duocert_minus_b2": {
+        "mean_diff": -0.004548639385027542,
+        "ci": [
+          -0.007943480490596861,
+          -0.0017200111172232088
+        ],
+        "seeds_won": 2,
+        "seeds": 10,
+        "wilcoxon_p": 0.013671875,
+        "holm_p": 0.02734375,
+        "passed": false
+      },
+      "passed": false
+    },
+    "q1_tiny": {
+      "gain_tiny": -0.0017450000000000187,
+      "gain_all": -0.005154999999999988,
+      "passed": true
+    },
+    "q1_false_boxes": {
+      "mean_diff": 18.261617536438802,
+      "ci": [
+        14.412477252506108,
+        22.452780557834373
+      ],
+      "passed": false
+    },
+    "q3_birds": {
+      "mean_diff": 0.09237132352941177,
+      "ci": [
+        0.050827205882352955,
+        0.13593979779411766
+      ],
+      "passed": false
+    }
+  },
+  "duocert": {
+    "run": "notebook 15, registered: C1 only at S4 and S5",
+    "q1_headline": {
+      "duocert_minus_b1": {
+        "mean_diff": -0.002504013921074222,
+        "ci": [
+          -0.006348665768239919,
+          0.001701075982829035
+        ],
+        "seeds_won": 3,
+        "seeds": 10,
+        "wilcoxon_p": 0.193359375,
+        "holm_p": 0.193359375,
+        "passed": false
+      },
+      "duocert_minus_b2": {
+        "mean_diff": -0.006220185893779084,
+        "ci": [
+          -0.009559505961885652,
+          -0.003323672161601257
+        ],
+        "seeds_won": 1,
+        "seeds": 10,
+        "wilcoxon_p": 0.00390625,
+        "holm_p": 0.0078125,
+        "passed": false
+      },
+      "passed": false
+    },
+    "q1_tiny": {
+      "gain_tiny": -0.01607000000000004,
+      "gain_all": -0.009019999999999962,
+      "passed": false
+    },
+    "q1_false_boxes": {
+      "mean_diff": 25.824451732342276,
+      "ci": [
+        19.955152139614107,
+        31.643317555207947
+      ],
+      "passed": false
+    },
+    "q3_birds": {
+      "mean_diff": 0.1552389705882353,
+      "ci": [
+        0.13069852941176474,
+        0.17922794117647062
+      ],
+      "passed": false
+    }
+  }
+}

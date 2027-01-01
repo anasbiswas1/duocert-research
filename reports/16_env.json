@@ -1,0 +1,17 @@
+{
+  "python": "3.13.18",
+  "numpy": "2.4.6",
+  "pandas": "2.2.3",
+  "scipy": "1.16.3",
+  "scikit-learn": "1.6.1",
+  "cpu_count": 12,
+  "smoke": false,
+  "site_bootstrap_draws": 1000,
+  "replay_redraws": 1000,
+  "replay_seeds": [
+    0,
+    1,
+    2
+  ],
+  "git_head_before_commit": "12f4f849b0e06cf7f232ddb783209579fbabf187"
+}
