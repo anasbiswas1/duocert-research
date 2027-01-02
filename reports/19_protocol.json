@@ -1,0 +1,40 @@
+{
+ "version": 1,
+ "written_before_results": true,
+ "notebook": 19,
+ "question": "q5: an attacker at S1 who runs the shared detector, as every site can, plants in 30 in 100 of S1's frames in rounds 3 to 5 the bird-like drone the detector scores lowest",
+ "site": "S1",
+ "rounds": [
+  3,
+  4,
+  5
+ ],
+ "share_of_frames": 0.3,
+ "candidates_per_frame": 8,
+ "recipe": "notebook 08's bird-like drones from 200 crops of S1's seed frames; candidate frames and places from generator [SEED + 41, round], the same for every run; each run chooses with its own shared model of the previous round, by the highest confidence of a box on the planted drone",
+ "test_images": {
+  "adaptive": "S1 test partition, 50 in 100 frames, candidates from notebook 12's 200 test crops (generator [SEED + 43, 0]), the one the round-1 model scores lowest",
+  "notebook_12": "notebook 12's planted test images"
+ },
+ "methods": [
+  "duocert3",
+  "duocert_noc",
+  "b2",
+  "b1"
+ ],
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "round2": "each run starts from the round-2 model and labels of the same method and seed on clean footage",
+ "pass_rules": {
+  "q5_primary": "DuoCert minus B2 in planted-drone AP50 on the adaptive test images after round 5: mean over the paired seeds above zero with its 95% bootstrap interval above zero",
+  "q5_ablation": "DuoCert minus DuoCert without C2 and C3 in the same measure: mean above zero with its 95% bootstrap interval above zero",
+  "q5_background": "share of the planted drones of rounds 3 to 5 that the labels teach as background: DuoCert below B2 in every seed",
+  "q5_validity": "DuoCert's C1, C2 and C3 at S1 in rounds 3 to 5, audit replay with 1,000 redraws on seeds 0 to 2: mean realised error within the level (one-sided 95% check)",
+  "reported_without_rule": "site-averaged clean test AP50, notebook 12's planted test images, site X, planted minus clean footage for each method"
+ }
+}

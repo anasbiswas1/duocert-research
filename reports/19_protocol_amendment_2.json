@@ -1,0 +1,7 @@
+{
+ "amends": "reports/19_protocol.json",
+ "written_utc": "2027-01-02T09:34",
+ "state_when_written": "one attacked run finished (DuoCert, seed 0); no attacked run of B2, B1 or DuoCert without C2 and C3 had finished",
+ "rule": "Stopping check after seeds 0 and 1. The attack can only show what C2 and C3 protect against if it harms naive self-training. If B2 trained on the attacked footage scores at least as high as B2 trained on clean footage on notebook 12's planted test images (planted-drone AP50) in both seed 0 and seed 1, the attack has no effect on the baseline, the remaining seeds are not run, and the two seeds are reported as they are. Otherwise all five seeds are run.",
+ "why": "to avoid spending GPU time on seeds that cannot change the conclusion"
+}

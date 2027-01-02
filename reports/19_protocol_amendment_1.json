@@ -1,0 +1,8 @@
+{
+ "amends": "reports/19_protocol.json",
+ "written_utc": "2027-01-02T09:32",
+ "state_when_written": "stage 5 finished for all 20 clean-footage models; one attacked run finished (DuoCert, seed 0); no attacked run of any other method had finished, so no comparison between methods had been seen",
+ "reason": "On the adaptive test images every clean-footage model found fewer than 1 in 100 of the planted drones (seed 0: planted-drone AP50 0.0006 for B1, 0.0016 for B2, 0.0022 for DuoCert without C2 and C3, 0.0023 for DuoCert), so this measure sits at its floor and cannot separate the methods. On notebook 12's planted test images, whose bird-like drones follow the same recipe as the planted footage but were not chosen against any detector, the same models reach 0.08 to 0.14.",
+ "change": "q5_primary and q5_ablation are evaluated on planted-drone AP50 on notebook 12's planted test images. The rules as first written, on the adaptive test images, are still computed and reported beside them.",
+ "unchanged": "attack, methods, seeds, training, test sets, q5_background, q5_validity"
+}
