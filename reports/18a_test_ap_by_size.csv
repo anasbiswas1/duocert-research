@@ -35,3 +35,15 @@ duocert_noc,2,S5,all,5097,32535,0.7483,0.8191
 duocert_noc,2,S5,tiny,1478,14926,0.5358,0.7037
 duocert_noc,2,S5,small,1086,11795,0.7546,0.8324
 duocert_noc,2,S5,medium,2533,5814,0.8639,0.8808
+duocert_noc,3,S1,all,2005,18973,0.7447,0.8459
+duocert_noc,3,S1,tiny,137,1688,0.5836,0.7226
+duocert_noc,3,S1,small,826,8833,0.7405,0.8511
+duocert_noc,3,S1,medium,1042,8452,0.77,0.858
+duocert_noc,3,S4,all,4005,8492,0.9254,0.9458
+duocert_noc,3,S4,tiny,2,132,0.0,0.0
+duocert_noc,3,S4,small,45,786,0.8583,1.0
+duocert_noc,3,S4,medium,3958,7574,0.9269,0.9457
+duocert_noc,3,S5,all,5097,37423,0.7336,0.8211
+duocert_noc,3,S5,tiny,1478,14912,0.48,0.7104
+duocert_noc,3,S5,small,1086,11686,0.7588,0.8361
+duocert_noc,3,S5,medium,2533,10825,0.8505,0.8792
