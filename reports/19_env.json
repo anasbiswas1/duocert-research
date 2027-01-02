@@ -1,0 +1,17 @@
+{
+  "python": "3.13.18",
+  "ultralytics": "8.4.213",
+  "torch": "2.14.1+cpu",
+  "numpy": "2.4.6",
+  "pandas": "2.2.3",
+  "gpu": "none",
+  "smoke": false,
+  "seeds": [
+    0,
+    1
+  ],
+  "written_by": "notebook 20",
+  "candidates_per_frame": 8,
+  "protocol": "reports/19_protocol.json",
+  "git_head_before_commit": "c71e163a79324cddcb6b23243407648a78cf1f56"
+}

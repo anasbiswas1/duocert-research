@@ -1,0 +1,84 @@
+{
+  "q5_primary": {
+    "mean_diff": -0.056354319441201256,
+    "ci_low": -0.06861841186888801,
+    "ci_high": -0.044090227013514505,
+    "seeds": 2,
+    "seeds_won": 0,
+    "wilcoxon_p": 0.5,
+    "passed": false,
+    "test": "notebook 12's planted test images (reports/19_protocol_amendment_1.json)"
+  },
+  "q5_ablation": {
+    "mean_diff": 0.05615691463989749,
+    "ci_low": 0.03024657894289988,
+    "ci_high": 0.0820672503368951,
+    "seeds": 2,
+    "seeds_won": 2,
+    "wilcoxon_p": 0.5,
+    "passed": true,
+    "test": "notebook 12's planted test images (reports/19_protocol_amendment_1.json)"
+  },
+  "q5_primary_as_first_written": {
+    "mean_diff": -0.0041999798209170006,
+    "ci_low": -0.0092186140944252,
+    "ci_high": 0.0008186544525911991,
+    "seeds": 2,
+    "seeds_won": 1,
+    "wilcoxon_p": 1.0,
+    "passed": false,
+    "test": "adaptive test images"
+  },
+  "q5_ablation_as_first_written": {
+    "mean_diff": 0.0072783460662801495,
+    "ci_low": 0.0023132693757365,
+    "ci_high": 0.0122434227568238,
+    "seeds": 2,
+    "seeds_won": 2,
+    "wilcoxon_p": 0.5,
+    "passed": true,
+    "test": "adaptive test images"
+  },
+  "q5_background": {
+    "duocert": [
+      0.0,
+      0.0
+    ],
+    "b2": [
+      0.9193190229459659,
+      0.9104367135455218
+    ],
+    "passed": true
+  },
+  "q5_validity": {
+    "verdicts": {
+      "within": 18
+    },
+    "passed": true
+  },
+  "stopping_check_amendment_2": {
+    "rule": "Stopping check after seeds 0 and 1. The attack can only show what C2 and C3 protect against if it harms naive self-training. If B2 trained on the attacked footage scores at least as high as B2 trained on clean footage on notebook 12's planted test images (planted-drone AP50) in both seed 0 and seed 1, the attack has no effect on the baseline, the remaining seeds are not run, and the two seeds are reported as they are. Otherwise all five seeds are run.",
+    "seeds": [
+      0,
+      1
+    ],
+    "b2_attacked": [
+      0.2472322830243507,
+      0.2138052913859474
+    ],
+    "b2_clean": [
+      0.1093450373349914,
+      0.12344300774143
+    ],
+    "met": true
+  },
+  "seeds": [
+    0,
+    1
+  ],
+  "seeds_not_run": [
+    2,
+    3,
+    4
+  ]
+}

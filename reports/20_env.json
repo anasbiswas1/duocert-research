@@ -1,0 +1,8 @@
+{
+  "python": "3.13.18",
+  "matplotlib": "3.10.0",
+  "numpy": "2.4.6",
+  "pandas": "2.2.3",
+  "font": "Liberation Sans",
+  "smoke": false
+}

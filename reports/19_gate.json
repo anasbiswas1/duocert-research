@@ -1,0 +1,29 @@
+{
+  "tests_passed": true,
+  "runs_in_protocol": 20,
+  "runs_analysed": 8,
+  "runs_finished": 8,
+  "stopping_check_met": true,
+  "amendments": [
+    "2027-01-02T09:32",
+    "2027-01-02T09:34"
+  ],
+  "clean_models_scored": 20,
+  "clean_models_expected": 20,
+  "every_drone_accounted": true,
+  "every_planted_drone_accounted": true,
+  "planted_rounds_in_every_run": true,
+  "protocol_written_before_results": true,
+  "replay_verdicts": {
+    "within": 18
+  },
+  "rules_passed": {
+    "q5_primary": false,
+    "q5_ablation": true,
+    "q5_primary_as_first_written": false,
+    "q5_ablation_as_first_written": true,
+    "q5_background": true,
+    "q5_validity": true
+  },
+  "passed": true
+}

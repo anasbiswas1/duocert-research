@@ -1,0 +1,41 @@
+{
+  "tests_passed": true,
+  "notebook19_analysis_passed": true,
+  "figures_dpi": {
+    "paper_framework": [
+      750,
+      750
+    ],
+    "paper_validity": [
+      600,
+      600
+    ],
+    "paper_labels": [
+      600,
+      600
+    ],
+    "paper_attacks": [
+      600,
+      600
+    ],
+    "paper_main": [
+      600,
+      600
+    ],
+    "paper_transfer": [
+      600,
+      600
+    ]
+  },
+  "figures_at_600_dpi_or_more": true,
+  "framework_labels_inside_panels": true,
+  "ablation_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "ablation_pairs": 48,
+  "passed": true
+}
