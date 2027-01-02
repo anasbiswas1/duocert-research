@@ -1,0 +1,24 @@
+{
+ "version": 1,
+ "written_before_results": true,
+ "notebook": "19b",
+ "follows": "reports/19_protocol.json and the stopping check of reports/19_protocol_amendment_2.json, which ended notebook 19 after seed 1",
+ "state_when_written": "seeds 0 and 1 of DuoCert, DuoCert without C2 and C3, B2 and B1 finished; no run of seeds 2, 3, 4 finished",
+ "question": "q5b: after rounds 3 to 5 with notebook 19's attacker at S1, does DuoCert find more of the planted drones than DuoCert without C2 and C3",
+ "why": "the attack did not harm B2, so B2 and B1 are not run again; the difference between DuoCert and its ablation rested on two seeds, so these two methods run the remaining seeds",
+ "runs": [
+  "duocert3_k2",
+  "duocert_noc_k2",
+  "duocert3_k3",
+  "duocert_noc_k3",
+  "duocert3_k4",
+  "duocert_noc_k4"
+ ],
+ "attack_and_training": "as in reports/19_protocol.json, unchanged",
+ "pass_rules": {
+  "q5b_ablation": "DuoCert minus DuoCert without C2 and C3 in planted-drone AP50 on notebook 12's planted test images after round 5, over every seed run (0 to 4): mean above zero with its 95% bootstrap interval above zero",
+  "q5b_background": "share of the planted drones of rounds 3 to 5 taught as background: DuoCert below DuoCert without C2 and C3 in every seed",
+  "q5_validity_seed2": "DuoCert's C1, C2 and C3 at S1 in rounds 3 to 5 of seed 2, audit replay with 1,000 redraws: mean realised error within the level (one-sided 95% check); with notebook 20's seeds 0 and 1 this completes q5_validity",
+  "reported_without_rule": "site-averaged clean test AP50, false boxes, site X, the adaptive test images"
+ }
+}

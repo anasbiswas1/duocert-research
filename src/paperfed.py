@@ -126,10 +126,13 @@ def fig_labels(shares: pd.DataFrame, path, methods=("duocert3", "b2", "b1")):
 
 
 def _planted_panel(ax, pt: pd.DataFrame, methods, attacked: str, rng):
-    """Planted-drone AP50 per method: clean-footage training (open marker) and attacked training (filled), every seed as a dot."""
+    """Planted-drone AP50 per method: clean-footage training (open marker) and attacked training (filled), every seed as a dot,
+    over the seeds in which that method was trained on the attacked footage."""
     for i, m in enumerate(methods):
+        own = pt[pt.method == m]
+        seeds = set(own[own.training == attacked].seed)                                  # the seeds of this method's attacked runs
         for j, (tr, filled) in enumerate((("clean footage", False), (attacked, True))):
-            v = pt[(pt.method == m) & (pt.training == tr)]["ap50_planted"].to_numpy()
+            v = own[(own.training == tr) & own.seed.isin(seeds)]["ap50_planted"].to_numpy()
             if not v.size:
                 continue
             x = i + (j - 0.5) * 0.34
@@ -154,7 +157,6 @@ def fig_attacks(pt17: pd.DataFrame, pt19: pd.DataFrame, fates19: pd.DataFrame, p
     _planted_panel(axes[0], pt17, m17, "planted footage at S1", rng)
     axes[0].set_ylabel("AP50 on the planted drones"); pf._title(axes[0], "(a) Fixed disguise"); pf._plain(axes[0])
     p19 = pt19[pt19.test == "notebook 12"] if "test" in pt19 else pt19
-    p19 = p19[p19.seed.isin(set(p19[p19.training == "adaptive planted footage at S1"].seed))]     # the seeds with an attacked run
     m19 = [m for m in ("duocert3", "duocert_noc", "b2", "b1") if m in set(p19.method)]
     _planted_panel(axes[1], p19, m19, "adaptive planted footage at S1", rng)
     pf._title(axes[1], "(b) Hidden from the shared detector"); pf._plain(axes[1])

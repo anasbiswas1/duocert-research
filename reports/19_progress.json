@@ -1,6 +1,6 @@
 {
- "runs_planned": 20,
- "runs_finished": 8,
+ "runs_planned": 14,
+ "runs_finished": 10,
  "finished": [
   "duocert3_k0",
   "duocert_noc_k0",
@@ -9,6 +9,9 @@
   "duocert3_k1",
   "duocert_noc_k1",
   "b2_k1",
-  "b1_k1"
- ]
+  "b1_k1",
+  "duocert3_k2",
+  "duocert_noc_k2"
+ ],
+ "note": "seeds 0 and 1: notebook 19; seeds 2 to 4 of DuoCert and DuoCert without C2 and C3: notebook 19b"
 }
